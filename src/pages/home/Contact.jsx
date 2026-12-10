@@ -1,5 +1,7 @@
+// Opciones para contactar al banco si aún hay dudas.
 import { Link } from 'react-router-dom'
 
+// Las tres formas de contacto que se muestran como tarjetas
 const opciones = [
   { icono: '📞', texto: 'Prefieres que te llamemos', ruta: '/ayuda#contacto' },
   { icono: '📣', texto: 'Contáctanos por redes', ruta: '/ayuda#contacto' },

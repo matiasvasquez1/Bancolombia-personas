@@ -1,3 +1,4 @@
+// Tarjetas con los productos del banco.
 import Button from '../../components/ui/Button'
 import { productos } from '../../data/home'
 
@@ -6,6 +7,7 @@ export default function Products() {
     <section id="productos" className="container section">
       <h2 className="section-title">Conoce más de nuestros productos</h2>
       <div className="home-productos" data-mejora="Tarjetas de igual altura y botones coherentes">
+        {/* Una tarjeta por producto, todas con el mismo tamaño */}
         {productos.map((p) => (
           <article key={p.titulo} className="home-productos__card">
             <div className="home-productos__il" style={{ background: p.fondo }}>{p.icono}</div>

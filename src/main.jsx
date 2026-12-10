@@ -1,3 +1,4 @@
+// Arranque del sitio: enciende la página y activa la navegación y la sesión del usuario.
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'

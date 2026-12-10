@@ -1,3 +1,4 @@
+// Botón flotante que lleva a la ayuda desde cualquier página.
 import { Link } from 'react-router-dom'
 import './layout.css'
 export default function HelpButton() {

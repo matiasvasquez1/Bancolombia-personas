@@ -1,3 +1,4 @@
+// Ayudas para mostrar dinero en pesos, limpiar números y calcular el 4x1000.
 // $1.240.000 (formato colombiano, sin decimales)
 export const cop = (n) =>
   new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(n)

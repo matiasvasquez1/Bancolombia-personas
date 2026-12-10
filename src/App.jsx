@@ -1,3 +1,4 @@
+// Mapa del sitio: dice qué pantalla se muestra según la dirección que se visite.
 import { Route, Routes } from 'react-router-dom'
 import PublicLayout from './components/layout/PublicLayout'
 import Home from './pages/home/Home'

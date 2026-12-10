@@ -1,3 +1,4 @@
+// Memoria de la sesión: guarda usuario, saldos y última transferencia mientras la pestaña esté abierta.
 import { createContext, useContext, useEffect, useState } from 'react'
 import { cuentas as cuentasIniciales } from '../data/sucursal'
 
@@ -7,15 +8,18 @@ import { cuentas as cuentasIniciales } from '../data/sucursal'
 // (se borra solo al cerrar la pestaña o al dar "Salir").
 const SessionContext = createContext(null)
 
+// Lee un dato guardado en el navegador; si no hay o falla, usa el valor inicial
 const leer = (clave, porDefecto) => {
   try { return JSON.parse(sessionStorage.getItem(clave)) ?? porDefecto } catch { return porDefecto }
 }
 
 export function SessionProvider({ children }) {
+  // Al abrir, recupera lo guardado para no perder la sesión si se recarga la página
   const [usuario, setUsuario] = useState(() => leer('usuario', null))
   const [cuentas, setCuentas] = useState(() => leer('cuentas', cuentasIniciales))
   const [transferencia, setTransferencia] = useState(() => leer('transferencia', null))
 
+  // Cada vez que algo cambia, lo vuelve a guardar
   useEffect(() => {
     try {
       sessionStorage.setItem('usuario', JSON.stringify(usuario))
@@ -24,6 +28,7 @@ export function SessionProvider({ children }) {
     } catch { /* si el navegador bloquea el almacenamiento, sigue funcionando en memoria */ }
   }, [usuario, cuentas, transferencia])
 
+  // Iniciar sesión: guarda quién entró. Cerrar sesión: borra todo y deja los saldos como al inicio.
   const login = (datos) => setUsuario(datos)
   const logout = () => { setUsuario(null); setTransferencia(null); setCuentas(cuentasIniciales) }
 
@@ -38,4 +43,5 @@ export function SessionProvider({ children }) {
   )
 }
 
+// Atajo para que cualquier pantalla consulte o cambie los datos de la sesión
 export const useSession = () => useContext(SessionContext)

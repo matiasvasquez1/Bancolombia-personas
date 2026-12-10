@@ -1,3 +1,4 @@
+// Buscador de trámites: sugiere resultados mientras se escribe y se maneja con el teclado.
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { buscarTramites } from '../../data/tramites'

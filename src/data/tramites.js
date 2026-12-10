@@ -1,3 +1,4 @@
+// Lista de trámites de ejemplo y la función que los busca por texto.
 // Datos simulados. Los usa el buscador del header (RF-02) y la página de Trámites.
 export const categoriasTramites = [
   { id: 'documentos', nombre: 'Solicitud de documentos', icono: '📄' },
@@ -27,6 +28,8 @@ export const tramites = [
   { id: 'soportes', categoria: 'datos', titulo: 'Cargar soportes de quejas', descripcion: 'Adjunta documentos a una queja o reclamo ya creado.', icono: '📎', tiempo: '1 día hábil', costo: 'Gratis' },
 ]
 
+// Búsqueda: ignora tildes y mayúsculas, y mira tanto el título como la descripción.
+// Si no se escribe nada, no devuelve resultados.
 // Búsqueda sin tildes ni mayúsculas: "certi" encuentra "Certificado bancario" y "Certificado tributario"
 const normalizar = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 export const coincide = (t, q) => normalizar(`${t.titulo} ${t.descripcion}`).includes(normalizar(q.trim()))

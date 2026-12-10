@@ -1,3 +1,4 @@
+// Marco de las páginas públicas: arriba el encabezado, abajo el pie y en medio el contenido.
 import { Outlet } from 'react-router-dom'
 import AcademicBanner from './AcademicBanner'
 import Header from './Header'
@@ -11,8 +12,10 @@ export default function PublicLayout() {
     <>
       <AcademicBanner />
       <Header />
+      {/* Aquí cambia el contenido según la página visitada */}
       <main><Outlet /></main>
       <Footer />
+      {/* Botón de ayuda y botón de "Ver mejoras" siempre visibles */}
       <HelpButton />
       <MejorasToggle />
     </>

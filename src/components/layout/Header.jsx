@@ -1,3 +1,4 @@
+// Parte de arriba de las páginas: menú con 5 categorías, buscador y botones.
 import { Link, NavLink } from 'react-router-dom'
 import Brand from './Brand'
 import SearchBar from './SearchBar'
@@ -16,12 +17,14 @@ export const menuPrincipal = [
 export default function Header() {
   return (
     <>
+      {/* Franja oscura de arriba: enlaces a otras secciones del banco (Negocios, Blog, etc.) */}
       <div className="topbar">
         <div className="container">
           <nav><b className="activo">Personas</b><a href="#">Negocios</a><a href="#">Negocios especializados ⌄</a><a href="#">Tu360</a><a href="#">Blog</a></nav>
           <nav><a href="#">Transparencia</a><a href="#">Consumidor</a></nav>
         </div>
       </div>
+      {/* Encabezado principal: logo, menú de 5 categorías y botones de entrada */}
       <header className="header">
         <div className="container header__fila">
           <Brand />
@@ -31,6 +34,7 @@ export default function Header() {
           <Button variante="oscuro" to="/tramites">Trámites digitales</Button>
           <div className="sv">Sucursal Virtual Personas <Button tamano="sm" to="/sucursal/login">Entrar</Button></div>
         </div>
+        {/* Fila del buscador: caja de búsqueda, búsquedas más comunes y estado de los canales */}
         <div className="buscador-fila">
           <div className="container">
             <div style={{ flex: 1 }} data-mejora="Buscador de trámites con sugerencias"><SearchBar /></div>

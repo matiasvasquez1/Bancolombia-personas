@@ -1,6 +1,8 @@
+// Parte de abajo de todas las páginas: enlaces y datos de contacto.
 import { Link } from 'react-router-dom'
 import './layout.css'
 
+// Las tres columnas de enlaces del pie. Los que empiezan con "#" aún no llevan a ninguna página.
 const columnas = [
   { titulo: 'Te puede interesar', links: [['Accesibilidad', '#'], ['Acerca de nosotros', '#'], ['Centro de ayuda', '/ayuda'], ['Estado de canales ●', '/estado-canales'], ['Puntos de atención', '/ayuda']] },
   { titulo: 'Legales', links: [['Gobierno corporativo', '#'], ['SARLAFT', '#'], ['Protección de datos', '#'], ['Términos y condiciones', '#'], ['Tarifas', '/tramites?q=tarifas']] },
@@ -14,6 +16,7 @@ export default function Footer() {
         <div className="footer__grid">
           <div>
             <p>Productos y servicios de Banca, Fiducia, Banca de Inversión y Financiamiento, además del portafolio de las entidades del exterior en Panamá y Puerto Rico.</p>
+            {/* Iconos de redes sociales */}
             <div className="footer__redes">{['f', 'ig', 'in', 'wa', 'X', 'yt'].map((r) => <a key={r} href="#" aria-label={r}>{r}</a>)}</div>
           </div>
           {columnas.map((c) => (
@@ -23,6 +26,7 @@ export default function Footer() {
             </div>
           ))}
         </div>
+        {/* Línea final con aviso legal y año */}
         <div className="footer__base"><span>VIGILADO Superintendencia Financiera · Línea gratuita nacional · Línea ética</span><span>© 2026 · Proyecto académico</span></div>
       </div>
     </footer>

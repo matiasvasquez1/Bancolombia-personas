@@ -1,3 +1,4 @@
+// Textos y datos de ejemplo (no reales) que se muestran en el inicio.
 // Contenido del home (Persona 1). Datos simulados.
 export const slides = [
   { id: 1, etiqueta: 'App Mi Bancolombia', titulo: 'Tu seguridad ahora en un solo lugar', texto: 'Maneja la seguridad de tu plata desde la app. Si notas algo fuera de lo normal, actúa de una desde tu celular.', boton: 'Descúbrelo', ruta: '/ayuda#seguridad', fondo: 'var(--amarillo)', visual: 'Tu seguridad\nen un solo\nlugar', badge: 'Seguridad', icono: '🛡️' },

@@ -1,3 +1,4 @@
+// Pantalla que aparece cuando la dirección visitada no existe.
 // PERSONA 1 · Página 404
 import Button from '../components/ui/Button'
 import './home/Home.css'

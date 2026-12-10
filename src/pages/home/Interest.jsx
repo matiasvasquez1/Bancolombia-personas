@@ -1,9 +1,11 @@
+// Bloque verde de novedades "Esto también te puede interesar".
 import { useState } from 'react'
 import Button from '../../components/ui/Button'
 
 // Sección del original "Esto también te puede interesar" (bloque verde).
 // Mejoras: texto oscuro sobre verde (contraste AA), imagen redondeada y "Conoce más" que despliega el detalle aquí mismo.
 export default function Interest() {
+  // Indica si el detalle de la noticia está desplegado
   const [abierto, setAbierto] = useState(false)
   return (
     <section className="home-interes">

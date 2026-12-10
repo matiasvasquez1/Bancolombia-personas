@@ -1,3 +1,4 @@
+// Banner principal de arriba que cambia de mensaje solo o con las flechas.
 import { useEffect, useState } from 'react'
 import Button from '../../components/ui/Button'
 import { slides } from '../../data/home'
@@ -9,8 +10,10 @@ export default function HeroCarousel() {
   const [pausado, setPausado] = useState(false)
   const total = slides.length
 
+  // Ir a un mensaje; si se pasa del último vuelve al primero (y al revés)
   const ir = (i) => setActual((i + total) % total)
 
+  // Cambia de mensaje cada 6 segundos, salvo que el mouse esté encima
   useEffect(() => {
     if (pausado) return
     const id = setInterval(() => setActual((a) => (a + 1) % total), 6000)
@@ -34,6 +37,7 @@ export default function HeroCarousel() {
             ))}
           </div>
         </div>
+        {/* Dibujo de la derecha: cambia de color y texto con cada mensaje */}
         <div key={`v${s.id}`} className="home-visual home-anim" style={{ background: s.fondo }}>
           <div className="home-visual__capa home-visual__capa--1" />
           <div className="home-visual__capa home-visual__capa--2" />

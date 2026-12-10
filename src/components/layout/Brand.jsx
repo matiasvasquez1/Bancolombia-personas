@@ -1,3 +1,4 @@
+// Logo de Bancolombia; al tocarlo lleva al inicio.
 import { Link } from 'react-router-dom'
 import './layout.css'
 export default function Brand() {

@@ -1,3 +1,4 @@
+// Botón para la presentación: resalta en pantalla lo que se mejoró.
 import { useEffect, useState } from 'react'
 import './layout.css'
 

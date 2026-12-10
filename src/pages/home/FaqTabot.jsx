@@ -1,3 +1,4 @@
+// Preguntas frecuentes y mini-chat del asistente Tabot.
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Accordion from '../../components/ui/Accordion'
@@ -6,6 +7,7 @@ import { preguntas } from '../../data/home'
 
 // Tabot (asistente) + las 4 preguntas más consultadas en acordeón
 export default function FaqTabot() {
+  // Indica si el mini-chat de Tabot está abierto o cerrado
   const [chat, setChat] = useState(false)
   return (
     <section className="container section">
@@ -20,6 +22,7 @@ export default function FaqTabot() {
           </div>
           <div className="home-tabot__ojo" aria-hidden="true"><i /></div>
         </div>
+        {/* Lado derecho: las 4 preguntas más comunes, que se despliegan sin salir de la página */}
         <div>
           <h3 className="home-faq__titulo">Lo más consultado</h3>
           <div data-mejora="Respuestas en acordeón, sin cambiar de página"><Accordion items={preguntas.slice(0, 4)} /></div>
