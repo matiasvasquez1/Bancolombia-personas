@@ -1,0 +1,30 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import Accordion from '../../components/ui/Accordion'
+import Button from '../../components/ui/Button'
+import { preguntas } from '../../data/home'
+
+// Tabot (asistente) + las 4 preguntas más consultadas en acordeón
+export default function FaqTabot() {
+  const [chat, setChat] = useState(false)
+  return (
+    <section className="container section">
+      <h2 className="section-title">Respondemos a tus preguntas <Link to="/ayuda">Ver todas las preguntas →</Link></h2>
+      <div className="home-faq">
+        <div className="home-tabot">
+          <div>
+            <small>Háblale ahora</small>
+            <h3>Resuelve tus dudas preguntándole a Tabot.</h3>
+            <Button variante="borde" onClick={() => setChat(!chat)} data-mejora="Mini-chat de Tabot">{chat ? 'Cerrar chat' : 'Conoce más →'}</Button>
+            {chat && <p className="home-tabot__msg">🤖 ¡Hola! Soy Tabot. Escribe “certificado”, “clave” o “transferir” en el buscador de arriba y te llevo al trámite.</p>}
+          </div>
+          <div className="home-tabot__ojo" aria-hidden="true"><i /></div>
+        </div>
+        <div>
+          <h3 className="home-faq__titulo">Lo más consultado</h3>
+          <div data-mejora="Respuestas en acordeón, sin cambiar de página"><Accordion items={preguntas.slice(0, 4)} /></div>
+        </div>
+      </div>
+    </section>
+  )
+}
