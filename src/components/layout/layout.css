@@ -1,0 +1,371 @@
+/* ---------- Franja académica ---------- */
+.demo-bar {
+    background: #6B4FD8;
+    color: #fff;
+    font-size: 12px;
+    text-align: center;
+    padding: 5px;
+}
+
+/* ---------- Barra superior ---------- */
+.topbar {
+    background: var(--carbon);
+    color: #fff;
+    font-size: 14px;
+}
+
+.topbar .container {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.topbar nav {
+    display: flex;
+    gap: 26px;
+}
+
+.topbar a:hover {
+    color: var(--amarillo);
+}
+
+.topbar .activo {
+    font-weight: 700;
+}
+
+/* ---------- Header principal ---------- */
+.header {
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .05);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.header__fila {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+    white-space: nowrap;
+}
+
+.marca {
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: -.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.marca__icono {
+    width: 18px;
+    height: 14px;
+    background: repeating-linear-gradient(170deg, var(--carbon) 0 3px, transparent 3px 5.5px);
+}
+
+.header__nav {
+    display: flex;
+    gap: 22px;
+    font-size: 15px;
+    flex: 1;
+}
+
+.header__nav a {
+    padding-bottom: 4px;
+    border-bottom: 3px solid transparent;
+}
+
+.header__nav a:hover,
+.header__nav a.active {
+    border-color: var(--amarillo);
+}
+
+.sv {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .08);
+    border-radius: 12px;
+    padding: 6px 6px 6px 14px;
+    font-size: 14px;
+}
+
+/* ---------- Buscador (RF-02) ---------- */
+.buscador-fila {
+    background: #FAFAFA;
+    border-top: 1px solid #EEE;
+    border-bottom: 1px solid #EEE;
+}
+
+.buscador-fila .container {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+.buscador {
+    position: relative;
+    flex: 1;
+}
+
+.buscador input {
+    width: 100%;
+    border: 1.5px solid #DDD;
+    border-radius: 999px;
+    padding: 11px 20px 11px 44px;
+    font: inherit;
+    font-size: 15px;
+    background: #fff;
+}
+
+.buscador input:focus {
+    outline: none;
+    border-color: var(--amarillo);
+    box-shadow: 0 0 0 3px rgba(253, 218, 36, .3);
+}
+
+.buscador__lupa {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.buscador__lista {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: var(--sombra-fuerte);
+    overflow: hidden;
+    z-index: 60;
+}
+
+.buscador__lista li a,
+.buscador__vacio {
+    display: flex;
+    gap: 12px;
+    padding: 12px 18px;
+    font-size: 14px;
+}
+
+.buscador__lista li a:hover,
+.buscador__lista li.sel a {
+    background: var(--amarillo-claro);
+}
+
+.buscador__lista small {
+    display: block;
+    color: var(--gris-texto);
+}
+
+.buscador__vacio {
+    color: var(--gris-texto);
+}
+
+.mas-buscado {
+    font-size: 13px;
+    color: #666;
+    white-space: nowrap;
+}
+
+.mas-buscado a {
+    background: var(--amarillo-claro);
+    color: var(--carbon);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-left: 6px;
+    font-weight: 600;
+}
+
+.estado-chip {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--verde-ok);
+    background: var(--verde-ok-claro);
+    padding: 7px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+    background: var(--carbon);
+    color: #fff;
+    margin-top: 80px;
+    padding-top: 56px;
+    font-size: 14px;
+}
+
+.footer__grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr 1.2fr;
+    gap: 40px;
+}
+
+.footer h4 {
+    font-size: 16px;
+    margin-bottom: 16px;
+}
+
+.footer li {
+    margin-bottom: 10px;
+    opacity: .9;
+}
+
+.footer li a:hover {
+    color: var(--amarillo);
+}
+
+.footer__redes {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.footer__redes a {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--carbon);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 13px;
+}
+
+.footer__redes a:hover {
+    background: var(--amarillo);
+}
+
+.footer__base {
+    border-top: 1px solid rgba(255, 255, 255, .15);
+    margin-top: 40px;
+    padding: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    opacity: .85;
+}
+
+/* ---------- Botón de ayuda flotante ---------- */
+.ayuda-flotante {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: #fff;
+    border: 5px solid var(--amarillo);
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    box-shadow: var(--sombra-fuerte);
+    z-index: 70;
+}
+
+.ayuda-flotante:hover {
+    transform: scale(1.05);
+}
+
+/* ---------- Header de la Sucursal Virtual ---------- */
+.app-header {
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .05);
+}
+
+.app-header .container {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+    white-space: nowrap;
+}
+
+.usuario {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--amarillo);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+}
+
+.app-main {
+    background: var(--gris-fondo);
+    min-height: calc(100vh - 100px);
+    padding: 32px 0 60px;
+}
+
+/* ---------- Botón "Ver mejoras" (sustentación) ---------- */
+.mejoras-btn {
+    position: fixed;
+    left: 24px;
+    bottom: 28px;
+    z-index: 90;
+    background: #6B4FD8;
+    color: #fff;
+    border: 0;
+    border-radius: 999px;
+    padding: 12px 20px;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: var(--sombra-fuerte);
+}
+
+.mejoras-btn.activo {
+    background: var(--carbon);
+}
+
+.ver-mejoras [data-mejora] {
+    outline: 3px dashed #6B4FD8;
+    outline-offset: 3px;
+}
+
+.ver-mejoras [data-mejora]:where(:not(.header):not(.ayuda-flotante):not(.tram-card__badge):not(.trf-resumen)) {
+    position: relative;
+}
+
+.ver-mejoras [data-mejora]::after {
+    content: '✨ ' attr(data-mejora);
+    position: absolute;
+    top: -14px;
+    left: 8px;
+    z-index: 95;
+    background: #6B4FD8;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.3;
+    padding: 3px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+    pointer-events: none;
+    font-style: normal;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.ver-mejoras .ayuda-flotante::after {
+    left: auto;
+    right: 0;
+}

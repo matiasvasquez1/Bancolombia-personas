@@ -1,0 +1,5 @@
+import { Link } from 'react-router-dom'
+import './layout.css'
+export default function HelpButton() {
+  return <Link to="/ayuda" className="ayuda-flotante" data-mejora="Ayuda en 1 clic" aria-label="Ayuda">🎧</Link>
+}
