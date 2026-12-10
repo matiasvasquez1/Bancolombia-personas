@@ -1,0 +1,129 @@
+/* ---------- Botón ---------- */
+.btn {
+    border: 2px solid transparent;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 11px 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background .15s, color .15s, transform .1s;
+}
+
+.btn:active {
+    transform: scale(.98);
+}
+
+.btn--primario {
+    background: var(--amarillo);
+    color: var(--carbon);
+}
+
+.btn--primario:hover {
+    background: #F2CC00;
+}
+
+.btn--oscuro {
+    background: var(--carbon);
+    color: var(--blanco);
+}
+
+.btn--oscuro:hover {
+    background: #000;
+}
+
+.btn--borde {
+    background: transparent;
+    border-color: var(--carbon);
+    color: var(--carbon);
+}
+
+.btn--borde:hover {
+    background: var(--carbon);
+    color: var(--blanco);
+}
+
+.btn--blanco {
+    background: var(--blanco);
+    color: var(--carbon);
+}
+
+.btn--sm {
+    padding: 8px 18px;
+    font-size: 14px;
+}
+
+.btn--full {
+    width: 100%;
+    justify-content: center;
+    padding: 14px;
+    font-size: 16px;
+}
+
+.btn:disabled {
+    background: #E1E1E3;
+    color: #9A9A9A;
+    border-color: transparent;
+    cursor: not-allowed;
+}
+
+/* ---------- Chip ---------- */
+.chip {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .6);
+}
+
+.chip--ok {
+    background: var(--verde-ok-claro);
+    color: var(--verde-ok);
+}
+
+.chip--marca {
+    background: var(--verde-marca);
+    color: var(--blanco);
+}
+
+/* ---------- Acordeón ---------- */
+.acc__item {
+    border-bottom: 1px solid #DDD;
+}
+
+.acc__btn {
+    width: 100%;
+    background: none;
+    border: 0;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 8px;
+    font-size: 15px;
+    color: var(--carbon);
+}
+
+.acc__btn:hover {
+    background: #FAFAFA;
+}
+
+.acc__item--abierto .acc__btn {
+    font-weight: 700;
+}
+
+.acc__panel {
+    padding: 0 8px 16px;
+    font-size: 14px;
+    color: var(--gris-texto);
+}
+
+.acc__icono {
+    transition: transform .2s;
+}
+
+.acc__item--abierto .acc__icono {
+    transform: rotate(180deg);
+}

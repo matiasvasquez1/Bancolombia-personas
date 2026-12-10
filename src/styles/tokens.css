@@ -1,0 +1,28 @@
+/* Tokens del UI Kit (sección 08 del documento). NO cambiar sin avisar al grupo. */
+:root {
+    --amarillo: #FDDA24;
+    --amarillo-claro: #FFF6CC;
+    --carbon: #2C2A29;
+    --gris-fondo: #F4F4F4;
+    --gris-borde: #E3E3E3;
+    --gris-texto: #555555;
+    --blanco: #FFFFFF;
+    --verde-marca: #00C389;
+    /* secciones y acentos */
+    --verde-ok: #00A859;
+    /* solo estados de éxito */
+    --verde-ok-claro: #E6F6EC;
+    --rojo-error: #D93025;
+    --rojo-claro: #FDEEEE;
+    --naranja: #FF7F41;
+    --rosa: #F4B4CC;
+    --morado: #8B5CC9;
+
+    --fuente: 'Open Sans', Arial, sans-serif;
+    --radio: 16px;
+    --radio-sm: 10px;
+    --sombra: 0 2px 10px rgba(0, 0, 0, 0.06);
+    --sombra-fuerte: 0 6px 20px rgba(0, 0, 0, 0.1);
+    --ancho: 1200px;
+    /* ancho máximo del contenido */
+}

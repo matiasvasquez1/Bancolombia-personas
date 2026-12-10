@@ -1,0 +1,22 @@
+import { useState } from 'react'
+import './ui.css'
+
+// items: [{ pregunta, respuesta }]. Solo uno abierto a la vez.
+export default function Accordion({ items, abiertoInicial = 0 }) {
+  const [abierto, setAbierto] = useState(abiertoInicial)
+  return (
+    <div className="acc">
+      {items.map((it, i) => {
+        const esta = abierto === i
+        return (
+          <div key={it.pregunta} className={`acc__item ${esta ? 'acc__item--abierto' : ''}`}>
+            <button className="acc__btn" aria-expanded={esta} onClick={() => setAbierto(esta ? null : i)}>
+              {it.pregunta} <span className="acc__icono">⌄</span>
+            </button>
+            {esta && <div className="acc__panel">{it.respuesta}</div>}
+          </div>
+        )
+      })}
+    </div>
+  )
+}
