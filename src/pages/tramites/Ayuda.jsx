@@ -3,7 +3,9 @@ import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import Accordion from '../../components/ui/Accordion'
 import Button from '../../components/ui/Button'
-import { preguntas } from '../../data/home'
+import EstadoCarga from '../../components/ui/EstadoCarga'
+import { API_PREGUNTAS } from '../../data/api'
+import useFetch from '../../hooks/useFetch'
 import './Tramites.css'
 
 const consejos = [
@@ -13,7 +15,6 @@ const consejos = [
   { icono: '🚨', titulo: '¿Algo raro? Bloquea de una', texto: 'Usa "Bloquear tarjeta" en los accesos rápidos. Es inmediato y gratis.' },
 ]
 
-const categorias = ['Todas', ...new Set(preguntas.map((p) => p.categoria))]
 const normalizar = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 
 export default function Ayuda() {
@@ -23,12 +24,18 @@ export default function Ayuda() {
   const [enviado, setEnviado] = useState(false)
   const { hash } = useLocation()
 
+  // Preguntas frecuentes con fetch desde public/data/preguntas.json.
+  // Flujo: mientras cargando se ve "Cargando…" en lugar del acordeón; al llegar los datos
+  // se arman las categorías y la lista; si hay error, aviso con botón "Reintentar".
+  const { datos: preguntas, cargando, error, reintentar } = useFetch(API_PREGUNTAS)
+  const categorias = ['Todas', ...new Set((preguntas ?? []).map((p) => p.categoria))]
+
   // Bajar a la sección cuando se llega con #seguridad o #contacto
   useEffect(() => {
     if (hash) document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' })
   }, [hash])
 
-  const lista = preguntas
+  const lista = (preguntas ?? [])
     .filter((p) => cat === 'Todas' || p.categoria === cat)
     .filter((p) => normalizar(p.pregunta + p.respuesta).includes(normalizar(q)))
 
@@ -42,7 +49,8 @@ export default function Ayuda() {
         <p className="muted">Encuentra respuestas rápidas o habla con nosotros.</p>
         <label className="tram-buscar ayuda-buscar">🔍 <input type="search" placeholder="Escribe tu pregunta: clave, extracto, tarifas…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Buscar pregunta" /></label>
         <div className="ayuda-cats" data-mejora="Filtro por categoría + buscador">{categorias.map((c) => <button key={c} className={cat === c ? 'activo' : ''} onClick={() => setCat(c)}>{c}</button>)}</div>
-        {lista.length ? <Accordion key={cat + q} items={lista} abiertoInicial={q ? 0 : null} /> : <div className="tram-vacio">No hay preguntas con “{q}”. Escríbenos abajo y te ayudamos.</div>}
+        {cargando || error ? <EstadoCarga cargando={cargando} error={error} onReintentar={reintentar} className="tram-vacio" />
+          : lista.length ? <Accordion key={cat + q} items={lista} abiertoInicial={q ? 0 : null} /> : <div className="tram-vacio">No hay preguntas con “{q}”. Escríbenos abajo y te ayudamos.</div>}
       </section>
 
       <section id="seguridad" className="section">

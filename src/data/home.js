@@ -26,15 +26,3 @@ export const productos = [
   { etiqueta: 'Tarjetas de crédito', titulo: 'Paga, compra y gana puntos', texto: 'Con nuestras tarjetas de crédito tú también ganas.', icono: '💳', fondo: 'var(--amarillo-claro)' },
   { etiqueta: 'Seguros', titulo: 'Tu seguridad es la de todos', texto: 'Pensamos en ti y en la seguridad de tu familia.', icono: '🛡️', fondo: 'var(--verde-ok-claro)' },
 ]
-
-export const preguntas = [
-  { categoria: 'Documentos', pregunta: '¿Qué certificados puedo solicitar por la web?', respuesta: 'Bancario, tributario, de movimientos, extractos y paz y salvo. Se descargan al instante en PDF desde Trámites digitales.' },
-  { categoria: 'Documentos', pregunta: '¿Cómo pido un extracto bancario por la web?', respuesta: 'Entra a Trámites digitales › Solicitud de documentos › Extracto bancario y elige el producto y el mes.' },
-  { categoria: 'Documentos', pregunta: '¿Cómo consulto mi certificado tributario?', respuesta: 'En Trámites digitales › Certificado tributario. Lo descargas en PDF para tu declaración de renta.' },
-  { categoria: 'Clave Dinámica', pregunta: '¿Qué hago si la Clave Dinámica no me llega?', respuesta: 'Abre la app Mi Bancolombia, ve a Clave Dinámica y genera una nueva. Cada clave dura 60 segundos.' },
-  { categoria: 'Clave Dinámica', pregunta: '¿Por qué se bloqueó mi acceso?', respuesta: 'Después de 3 intentos fallidos el acceso se bloquea 30 minutos por seguridad. Puedes desbloquearlo desde la app en Perfil › Seguridad.' },
-  { categoria: 'Transferencias', pregunta: '¿Cuánto cuesta transferir a otro banco?', respuesta: 'Con Transfiya es gratis e inmediato. Por ACH tiene costo y llega el mismo día hábil. Siempre verás el valor antes de confirmar.' },
-  { categoria: 'Transferencias', pregunta: '¿Qué pasa si la transferencia falla?', respuesta: 'Te mostramos en pantalla si el dinero fue debitado o no, junto con un código de caso para que soporte lo revise.' },
-  { categoria: 'Tarjetas', pregunta: '¿Cómo bloqueo mi tarjeta si la perdí?', respuesta: 'Usa el acceso rápido "Bloquear tarjeta" del inicio o la app. El bloqueo es inmediato y gratuito.' },
-  { categoria: 'Tarjetas', pregunta: '¿Dónde consulto las tarifas de mis productos?', respuesta: 'En el acceso rápido "Tarifas" o en Trámites digitales › Consultar tarifas.' },
-]

@@ -128,3 +128,26 @@
 .acc__item--abierto .acc__icono {
     transform: rotate(180deg);
 }
+/* ---------- Estado de carga (useFetch): "Cargando…" o error con "Reintentar" ---------- */
+.estado-carga {
+    color: var(--gris-texto);
+    font-size: 15px;
+    padding: 16px 0;
+}
+
+.estado-carga--error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.estado-carga--error p {
+    margin: 0;
+}
+
+.estado-carga small {
+    display: block;
+    font-size: 12px;
+    margin-top: 4px;
+}

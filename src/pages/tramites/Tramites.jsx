@@ -2,8 +2,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import Button from '../../components/ui/Button'
+import EstadoCarga from '../../components/ui/EstadoCarga'
 import TramiteCard from './TramiteCard'
-import { categoriasTramites, coincide, tramites, tramitesEmpresas } from '../../data/tramites'
+import { coincide } from '../../data/tramites'
+import { API_TRAMITES } from '../../data/api'
+import useFetch from '../../hooks/useFetch'
 import './Tramites.css'
 
 const beneficios = [
@@ -22,6 +25,12 @@ export default function Tramites() {
   const [aviso, setAviso] = useState(null)
   const seccion = useRef(null)
 
+  // Categorías y trámites (Personas y Empresas) llegan con fetch desde public/data/tramites.json.
+  // Flujo: mientras cargando, el menú queda sin categorías y la lista muestra "Cargando…";
+  // cuando llegan los datos se pintan las tarjetas; si hay error, se muestra el aviso con "Reintentar".
+  const { datos, cargando, error, reintentar } = useFetch(API_TRAMITES)
+  const categoriasTramites = datos?.categorias ?? []
+
   // Si llega una búsqueda nueva desde el header (?q=...), se aplica y se baja a los resultados
   useEffect(() => {
     const q = params.get('q')
@@ -38,7 +47,7 @@ export default function Tramites() {
     return () => clearTimeout(id)
   }, [aviso])
 
-  const base = segmento === 'personas' ? tramites : tramitesEmpresas
+  const base = (segmento === 'personas' ? datos?.personas : datos?.empresas) ?? []
   const lista = base
     .filter((t) => categoria === 'todas' || t.categoria === categoria)
     .filter((t) => !busqueda.trim() || coincide(t, busqueda))
@@ -91,11 +100,14 @@ export default function Tramites() {
               <label className="tram-buscar" data-mejora="Buscador interno en vivo">
                 🔍 <input type="search" placeholder="Busca un trámite: certificado, extracto, paz y salvo…" value={busqueda} onChange={(e) => cambiarBusqueda(e.target.value)} aria-label="Buscar trámite" />
               </label>
-              {busqueda && <p className="tram-res">{lista.length} resultado{lista.length !== 1 && 's'} para “{busqueda}” <button onClick={() => cambiarBusqueda('')}>Limpiar</button></p>}
-              {lista.length === 0 ? (
+              {busqueda && datos && <p className="tram-res">{lista.length} resultado{lista.length !== 1 && 's'} para “{busqueda}” <button onClick={() => cambiarBusqueda('')}>Limpiar</button></p>}
+              {cargando || error ? (
+                // Mientras llegan los datos o si el fetch falló
+                <EstadoCarga cargando={cargando} error={error} onReintentar={reintentar} className="tram-vacio" />
+              ) : lista.length === 0 ? (
                 <div className="tram-vacio">😕 No encontramos trámites con esa búsqueda.<br /><small>Prueba con “certificado”, “tarjeta” o “datos”.</small></div>
               ) : (
-                <div className="tram-cards">
+                <div className="tram-cards" data-mejora="Datos consumidos con fetch">
                   {lista.map((t) => (
                     <TramiteCard key={t.id} tramite={t} abierta={abierta === t.id}
                       onToggle={() => setAbierta(abierta === t.id ? null : t.id)}

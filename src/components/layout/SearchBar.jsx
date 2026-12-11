@@ -2,6 +2,8 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { buscarTramites } from '../../data/tramites'
+import { API_TRAMITES } from '../../data/api'
+import useFetch from '../../hooks/useFetch'
 import './layout.css'
 
 // Buscador de trámites con sugerencias mientras se escribe (RF-02).
@@ -11,7 +13,11 @@ export default function SearchBar() {
   const [sel, setSel] = useState(0)
   const [abierto, setAbierto] = useState(false)
   const navigate = useNavigate()
-  const resultados = buscarTramites(q).slice(0, 6)
+  // Trámites de Personas con fetch desde public/data/tramites.json para armar las sugerencias.
+  // Flujo: mientras cargando, la lista dice "Cargando…"; con datos, sugiere hasta 6 trámites;
+  // si falla, avisa y ofrece "Reintentar" (Enter sigue llevando a la página de Trámites).
+  const { datos, cargando, error, reintentar } = useFetch(API_TRAMITES)
+  const resultados = buscarTramites(q, datos?.personas).slice(0, 6)
 
   const ir = (t) => { setAbierto(false); setQ(''); navigate(`/tramites?q=${encodeURIComponent(t ? t.titulo : q)}`) }
 
@@ -33,7 +39,15 @@ export default function SearchBar() {
       />
       {abierto && q.trim() && (
         <ul className="buscador__lista">
-          {resultados.length === 0 && <li className="buscador__vacio">No encontramos “{q}”. Prueba con otra palabra o escríbele a Tabot.</li>}
+          {cargando && <li className="buscador__vacio" role="status">⏳ Cargando…</li>}
+          {error && (
+            <li className="buscador__vacio" role="alert">
+              😕 No pudimos cargar las sugerencias.
+              {/* onMouseDown evita que el input pierda el foco y se cierre la lista antes del clic */}
+              <button type="button" onMouseDown={(e) => { e.preventDefault(); reintentar() }}>Reintentar</button>
+            </li>
+          )}
+          {datos && resultados.length === 0 && <li className="buscador__vacio">No encontramos “{q}”. Prueba con otra palabra o escríbele a Tabot.</li>}
           {resultados.map((t, i) => (
             <li key={t.id} className={i === sel ? 'sel' : ''}>
               <Link to={`/tramites?q=${encodeURIComponent(t.titulo)}`} onMouseDown={() => ir(t)}>

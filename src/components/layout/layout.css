@@ -370,3 +370,12 @@
     left: auto;
     right: 0;
 }
+/* Botón "Reintentar" dentro de las sugerencias del buscador (si falla el fetch) */
+.buscador__vacio button {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-weight: 700;
+    color: var(--carbon);
+    text-decoration: underline;
+}
