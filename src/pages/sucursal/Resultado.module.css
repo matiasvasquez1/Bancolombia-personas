@@ -1,0 +1,27 @@
+/* Estilos de Resultado: pantalla de éxito o error de la transferencia y su versión impresa. */
+/* ---------- Resultado ---------- */
+.caja { max-width: 640px; margin: 0 auto; background: #fff; border-radius: var(--radio); box-shadow: var(--sombra); padding: 40px 44px; text-align: center; }
+.caja h1 { font-size: 26px; }
+.caja > p:global(.muted) { margin: 6px 0 22px; }
+.icono { width: 76px; height: 76px; border-radius: 50%; margin: 0 auto 14px; display: grid; place-items: center; font-size: 38px; font-weight: 800; color: #fff; animation: pop .4s ease; }
+.iconoOk { background: var(--verde-ok); }
+.iconoError { background: var(--rojo-error); }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } }
+.comprobante { text-align: left; background: #F7F7F5; border-radius: 12px; padding: 6px 18px; margin-bottom: 22px; }
+.comprobante div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #E7E7E7; font-size: 14px; }
+.comprobante div:last-child { border: 0; }
+.botones { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.intacto { background: var(--verde-ok-claro); border: 2px solid var(--verde-ok); border-radius: 14px; padding: 16px 18px; text-align: left; margin-bottom: 16px; }
+.intacto > b { color: #00733B; font-size: 17px; }
+.intacto p { font-size: 14px; margin-top: 6px; }
+.caso { display: flex; justify-content: space-between; align-items: center; border: 2px dashed #BDBDBD; border-radius: 12px; padding: 12px 16px; text-align: left; margin-bottom: 14px; }
+.caso code { display: block; font-family: var(--fuente); font-size: 18px; font-weight: 800; letter-spacing: 1px; }
+.caso button { background: none; border: 0; font-weight: 700; text-decoration: underline; }
+.porQue { text-align: left; font-size: 14px; color: var(--gris-texto); margin-bottom: 22px; }
+
+/* Al "Descargar PDF" (imprimir) solo sale el comprobante */
+
+@media print {
+  .botones { display: none !important; }
+  .caja { box-shadow: none; }
+}

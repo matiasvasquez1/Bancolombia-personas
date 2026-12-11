@@ -1,0 +1,47 @@
+/* Estilos de Recommendations: tarjetas de recomendaciones. */
+/* ---------- Recomendaciones ---------- */
+.reco {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.recoCard {
+    border-radius: var(--radio);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.recoCard:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sombra-fuerte);
+}
+
+.recoImg {
+    height: 180px;
+    display: grid;
+    place-items: center;
+    font-size: 78px;
+    background: rgba(255, 255, 255, .25);
+}
+
+.recoTxt {
+    padding: 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.recoTxt h3 {
+    font-size: 21px;
+    margin: 10px 0 8px;
+}
+
+.recoTxt p {
+    font-size: 14px;
+    flex: 1;
+    margin-bottom: 18px;
+}

@@ -5,7 +5,8 @@ import { useSession } from '../../context/SessionContext'
 import { bancos, canales, contactos } from '../../data/sucursal'
 import { cop, gmf, soloNumeros } from '../../utils/format'
 import Button from '../../components/ui/Button'
-import './Sucursal.css'
+import styles from './Transferencia.module.css'
+import inicioStyles from './Inicio.module.css'
 
 const esCelular = (t) => /^3\d{9}$/.test(t)
 
@@ -69,80 +70,80 @@ export default function Transferencia() {
   return (
     <>
       <p className="muted">Transferencias y Pagos › Transferir a otros bancos</p>
-      <h1 className="suc-h1">Transferencia transparente</h1>
+      <h1 className={inicioStyles.h1}>Transferencia transparente</h1>
 
-      <div className="trf-grid">
-        <div className="suc-panel">
-          <div className="trf-pasos" data-mejora="Indicador de pasos">
+      <div className={styles.grid}>
+        <div className={inicioStyles.panel}>
+          <div className={styles.pasos} data-mejora="Indicador de pasos">
             {['Destino', 'Monto y canal', 'Confirmar'].map((p, i) => (
-              <div key={p} className={i + 1 < paso ? 'hecho' : i + 1 === paso ? 'actual' : ''}>{i + 1}. {p}{i + 1 < paso && ' ✓'}</div>
+              <div key={p} className={i + 1 < paso ? styles.hecho : i + 1 === paso ? styles.actual : ''}>{i + 1}. {p}{i + 1 < paso && ' ✓'}</div>
             ))}
           </div>
 
-          <label className="trf-label">Cuenta de origen</label>
-          <select className="trf-input" value={origenId} onChange={(e) => setOrigenId(e.target.value)}>
+          <label className={styles.label}>Cuenta de origen</label>
+          <select className={styles.input} value={origenId} onChange={(e) => setOrigenId(e.target.value)}>
             {cuentas.map((c) => <option key={c.id} value={c.id}>{c.tipo} {c.numero} — disponible {cop(c.saldo)}</option>)}
           </select>
 
-          <label className="trf-label">¿A quién le envías? <span className="muted">(contactos frecuentes en 1 clic)</span></label>
-          <div className="trf-pills">
+          <label className={styles.label}>¿A quién le envías? <span className="muted">(contactos frecuentes en 1 clic)</span></label>
+          <div className={styles.pills}>
             {contactos.map((ct) => (
-              <button key={ct.id} type="button" className={contactoId === ct.id ? 'activo' : ''} onClick={() => setContactoId(ct.id)}>
+              <button key={ct.id} type="button" className={contactoId === ct.id ? styles.activo : ''} onClick={() => setContactoId(ct.id)}>
                 {contactoId === ct.id && '✓ '}{ct.nombre}
               </button>
             ))}
-            <button type="button" className={contacto ? '' : 'activo'} onClick={() => setContactoId(null)}>+ Otra cuenta</button>
+            <button type="button" className={contacto ? '' : styles.activo} onClick={() => setContactoId(null)}>+ Otra cuenta</button>
           </div>
 
           {contacto ? (
-            <div className="trf-dos">
-              <div><label className="trf-label">Banco destino</label><div className="trf-input trf-fijo">{contacto.banco} <span className="trf-ok">✓ Verificado</span></div></div>
-              <div><label className="trf-label">Número / celular</label><div className="trf-input trf-fijo">{contacto.cuenta.slice(0, 3)} *** {contacto.cuenta.slice(-4)}</div></div>
+            <div className={styles.dos}>
+              <div><label className={styles.label}>Banco destino</label><div className={`${styles.input} ${styles.fijo}`}>{contacto.banco} <span className={styles.ok}>✓ Verificado</span></div></div>
+              <div><label className={styles.label}>Número / celular</label><div className={`${styles.input} ${styles.fijo}`}>{contacto.cuenta.slice(0, 3)} *** {contacto.cuenta.slice(-4)}</div></div>
             </div>
           ) : (
-            <div className="trf-tres">
-              <div><label className="trf-label">Banco</label><select className="trf-input" value={otra.banco} onChange={(e) => setOtra({ ...otra, banco: e.target.value })}>{bancos.map((b) => <option key={b}>{b}</option>)}</select></div>
-              <div><label className="trf-label">Cuenta o celular</label><input className="trf-input" value={otra.cuenta} inputMode="numeric" placeholder="10 a 16 dígitos" onChange={(e) => setOtra({ ...otra, cuenta: e.target.value.replace(/\D/g, '').slice(0, 16) })} /></div>
-              <div><label className="trf-label">Titular</label><input className="trf-input" value={otra.titular} placeholder="Nombre completo" onChange={(e) => setOtra({ ...otra, titular: e.target.value })} /></div>
+            <div className={styles.tres}>
+              <div><label className={styles.label}>Banco</label><select className={styles.input} value={otra.banco} onChange={(e) => setOtra({ ...otra, banco: e.target.value })}>{bancos.map((b) => <option key={b}>{b}</option>)}</select></div>
+              <div><label className={styles.label}>Cuenta o celular</label><input className={styles.input} value={otra.cuenta} inputMode="numeric" placeholder="10 a 16 dígitos" onChange={(e) => setOtra({ ...otra, cuenta: e.target.value.replace(/\D/g, '').slice(0, 16) })} /></div>
+              <div><label className={styles.label}>Titular</label><input className={styles.input} value={otra.titular} placeholder="Nombre completo" onChange={(e) => setOtra({ ...otra, titular: e.target.value })} /></div>
             </div>
           )}
 
-          <label className="trf-label">Valor a enviar</label>
-          <div className="trf-monto">
+          <label className={styles.label}>Valor a enviar</label>
+          <div className={styles.monto}>
             <input value={monto ? cop(valor) : ''} placeholder="$0" inputMode="numeric" onChange={(e) => setMonto(String(soloNumeros(e.target.value)))} aria-label="Valor a enviar" />
             <small>Mínimo $1.000</small>
           </div>
 
-          <label className="trf-label" data-mejora="Comparador Transfiya vs ACH">Elige cómo enviar <span className="muted">(costo y tiempo antes de confirmar)</span></label>
-          <div className="trf-dos">
+          <label className={styles.label} data-mejora="Comparador Transfiya vs ACH">Elige cómo enviar <span className="muted">(costo y tiempo antes de confirmar)</span></label>
+          <div className={styles.dos}>
             {Object.entries(canales).map(([id, info]) => {
               const bloqueado = id === 'transfiya' && !permiteTransfiya
               return (
-                <button key={id} type="button" disabled={bloqueado} onClick={() => setCanal(id)} className={`trf-canal ${canal === id ? 'activo' : ''}`}>
-                  <span className="trf-canal__top"><b>{info.nombre}</b><i /></span>
-                  <span className="trf-canal__precio">{info.comision ? `${cop(info.comision)} + IVA` : '$0'}</span>
+                <button key={id} type="button" disabled={bloqueado} onClick={() => setCanal(id)} className={`${styles.canal} ${canal === id ? styles.activo : ''}`}>
+                  <span className={styles.canalTop}><b>{info.nombre}</b><i /></span>
+                  <span className={styles.canalPrecio}>{info.comision ? `${cop(info.comision)} + IVA` : '$0'}</span>
                   <small>{bloqueado ? 'Este destino no recibe Transfiya (solo celulares con cuenta habilitada).' : `${info.tiempo}.${info.tope ? ` Hasta ${cop(info.tope)} al día.` : ''}`}</small>
                 </button>
               )
             })}
           </div>
-          {permiteTransfiya && canal === 'ach' && <p className="trf-tip">💡 Recomendado: Transfiya, porque este destino lo acepta y no tiene costo.</p>}
+          {permiteTransfiya && canal === 'ach' && <p className={styles.tip}>💡 Recomendado: Transfiya, porque este destino lo acepta y no tiene costo.</p>}
 
-          <label className="trf-simular"><input type="checkbox" checked={simularFalla} onChange={(e) => setSimularFalla(e.target.checked)} /> Simular falla de la red (para mostrar el error controlado en la demo)</label>
+          <label className={styles.simular}><input type="checkbox" checked={simularFalla} onChange={(e) => setSimularFalla(e.target.checked)} /> Simular falla de la red (para mostrar el error controlado en la demo)</label>
         </div>
 
-        <aside className="suc-panel trf-resumen" data-mejora="Resumen con comisión, 4x1000 y tiempo">
+        <aside className={`${inicioStyles.panel} ${styles.resumen}`} data-mejora="Resumen con comisión, 4x1000 y tiempo">
           <h3>Resumen antes de confirmar</h3>
-          <div className="trf-linea"><span>Valor a enviar</span><b>{cop(valor)}</b></div>
-          <div className="trf-linea"><span>Comisión ({c.nombre})</span><b className={comision ? '' : 'verde'}>{cop(comision)}</b></div>
-          <div className="trf-linea"><span>4x1000 (GMF)</span><b>{origen.exentaGMF ? '$0 · cuenta exenta' : cop(impuesto)}</b></div>
-          <div className="trf-linea"><span>Tiempo estimado</span><b className={canal === 'transfiya' ? 'verde' : ''}>{canal === 'transfiya' ? 'Inmediato' : 'Mismo día hábil'}</b></div>
-          <div className="trf-total"><span>Total a descontar</span><span>{cop(total)}</span></div>
-          <div className="trf-linea trf-linea--sin"><span>Saldo después</span><span className={saldoDespues < 0 ? 'rojo' : ''}>{cop(saldoDespues)}</span></div>
-          {error && <div className="trf-error" role="alert" data-mejora="Validación de saldo antes de confirmar">{error}</div>}
-          <div className="trf-nota">🔒 Si algo falla durante el envío, te diremos en pantalla si el dinero fue debitado o no, con un código de caso.</div>
+          <div className={styles.linea}><span>Valor a enviar</span><b>{cop(valor)}</b></div>
+          <div className={styles.linea}><span>Comisión ({c.nombre})</span><b className={comision ? '' : styles.verde}>{cop(comision)}</b></div>
+          <div className={styles.linea}><span>4x1000 (GMF)</span><b>{origen.exentaGMF ? '$0 · cuenta exenta' : cop(impuesto)}</b></div>
+          <div className={styles.linea}><span>Tiempo estimado</span><b className={canal === 'transfiya' ? styles.verde : ''}>{canal === 'transfiya' ? 'Inmediato' : 'Mismo día hábil'}</b></div>
+          <div className={styles.total}><span>Total a descontar</span><span>{cop(total)}</span></div>
+          <div className={`${styles.linea} ${styles.lineaSin}`}><span>Saldo después</span><span className={saldoDespues < 0 ? styles.rojo : ''}>{cop(saldoDespues)}</span></div>
+          {error && <div className={styles.error} role="alert" data-mejora="Validación de saldo antes de confirmar">{error}</div>}
+          <div className={styles.nota}>🔒 Si algo falla durante el envío, te diremos en pantalla si el dinero fue debitado o no, con un código de caso.</div>
           <Button tamano="full" disabled={!puedeConfirmar} onClick={confirmar}>{procesando ? 'Procesando…' : 'Confirmar transferencia'}</Button>
-          <button className="trf-volver" onClick={() => navigate('/sucursal')}>Cancelar y volver</button>
+          <button className={styles.volver} onClick={() => navigate('/sucursal')}>Cancelar y volver</button>
         </aside>
       </div>
     </>

@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { useSession } from '../../context/SessionContext'
 import { contactos, movimientos, tarjetas } from '../../data/sucursal'
 import { cop } from '../../utils/format'
-import './Sucursal.css'
+import styles from './Inicio.module.css'
 
 const accesos = [
   { icono: '↗️', texto: 'Transferir', ruta: '/sucursal/transferir' },
@@ -21,51 +21,51 @@ export default function Inicio() {
 
   return (
     <>
-      <div className="suc-top">
+      <div className={styles.top}>
         <div><p className="muted">Mis productos</p><h1>Hola, {usuario.nombre} 👋</h1></div>
-        <button className="suc-ojo" data-mejora="Ocultar saldos" onClick={() => setOcultar(!ocultar)}>{ocultar ? '👁 Mostrar saldos' : '🙈 Ocultar saldos'}</button>
+        <button className={styles.ojo} data-mejora="Ocultar saldos" onClick={() => setOcultar(!ocultar)}>{ocultar ? '👁 Mostrar saldos' : '🙈 Ocultar saldos'}</button>
       </div>
 
-      <div className="suc-grid">
+      <div className={styles.grid}>
         <div>
-          <div className="suc-total">Saldo total disponible <b>{ver(total)}</b></div>
-          <div className="suc-cuentas">
+          <div className={styles.total}>Saldo total disponible <b>{ver(total)}</b></div>
+          <div className={styles.cuentas}>
             {cuentas.map((c) => (
-              <article key={c.id} className="suc-panel suc-cuenta">
-                <span className="suc-cuenta__icono">{c.icono}</span>
+              <article key={c.id} className={`${styles.panel} ${styles.cuenta}`}>
+                <span className={styles.cuentaIcono}>{c.icono}</span>
                 <div><b>{c.tipo}</b><small>{c.numero}{c.exentaGMF && ' · exenta 4x1000'}</small></div>
-                <div className="suc-cuenta__saldo"><small>Disponible</small><b>{ver(c.saldo)}</b></div>
+                <div className={styles.cuentaSaldo}><small>Disponible</small><b>{ver(c.saldo)}</b></div>
               </article>
             ))}
             {tarjetas.map((t) => (
-              <article key={t.id} className="suc-panel suc-cuenta">
-                <span className="suc-cuenta__icono">{t.icono}</span>
+              <article key={t.id} className={`${styles.panel} ${styles.cuenta}`}>
+                <span className={styles.cuentaIcono}>{t.icono}</span>
                 <div><b>{t.tipo}</b><small>{t.numero} · cupo disponible {ver(t.cupo)}</small></div>
-                <div className="suc-cuenta__saldo"><small>Deuda</small><b>{ver(t.deuda)}</b></div>
+                <div className={styles.cuentaSaldo}><small>Deuda</small><b>{ver(t.deuda)}</b></div>
               </article>
             ))}
           </div>
 
-          <div className="suc-panel">
-            <h3 className="suc-h3">Últimos movimientos</h3>
-            <ul className="suc-movs">
+          <div className={styles.panel}>
+            <h3 className={styles.h3}>Últimos movimientos</h3>
+            <ul className={styles.movs}>
               {movimientos.map((m) => (
-                <li key={m.detalle}><span>{m.fecha}</span><p>{m.detalle}</p><b className={m.valor > 0 ? 'positivo' : ''}>{ocultar ? '••••' : `${m.valor > 0 ? '+' : ''}${cop(m.valor)}`}</b></li>
+                <li key={m.detalle}><span>{m.fecha}</span><p>{m.detalle}</p><b className={m.valor > 0 ? styles.positivo : ''}>{ocultar ? '••••' : `${m.valor > 0 ? '+' : ''}${cop(m.valor)}`}</b></li>
               ))}
             </ul>
           </div>
         </div>
 
         <aside>
-          <div className="suc-panel">
-            <h3 className="suc-h3">¿Qué quieres hacer?</h3>
-            <div className="suc-accesos">{accesos.map((a) => <Link key={a.texto} to={a.ruta}><span>{a.icono}</span>{a.texto}</Link>)}</div>
+          <div className={styles.panel}>
+            <h3 className={styles.h3}>¿Qué quieres hacer?</h3>
+            <div className={styles.accesos}>{accesos.map((a) => <Link key={a.texto} to={a.ruta}><span>{a.icono}</span>{a.texto}</Link>)}</div>
           </div>
-          <div className="suc-panel">
-            <h3 className="suc-h3" data-mejora="Contactos frecuentes en 1 clic">Contactos frecuentes</h3>
+          <div className={styles.panel}>
+            <h3 className={styles.h3} data-mejora="Contactos frecuentes en 1 clic">Contactos frecuentes</h3>
             {contactos.map((c) => (
-              <Link key={c.id} to="/sucursal/transferir" state={{ contactoId: c.id }} className="suc-contacto">
-                <span className="suc-avatar">{c.nombre[0]}</span><div><b>{c.nombre}</b><small>{c.banco}</small></div><span>→</span>
+              <Link key={c.id} to="/sucursal/transferir" state={{ contactoId: c.id }} className={styles.contacto}>
+                <span className={styles.avatar}>{c.nombre[0]}</span><div><b>{c.nombre}</b><small>{c.banco}</small></div><span>→</span>
               </Link>
             ))}
           </div>

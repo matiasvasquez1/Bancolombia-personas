@@ -6,7 +6,8 @@ import Button from '../../components/ui/Button'
 import EstadoCarga from '../../components/ui/EstadoCarga'
 import { API_PREGUNTAS } from '../../data/api'
 import useFetch from '../../hooks/useFetch'
-import './Tramites.css'
+import styles from './Ayuda.module.css'
+import tramStyles from './Tramites.module.css'
 
 const consejos = [
   { icono: '🔑', titulo: 'Nunca compartas tu Clave Dinámica', texto: 'Ningún asesor te la pedirá por llamada, chat ni correo.' },
@@ -45,35 +46,35 @@ export default function Ayuda() {
   return (
     <div className="container">
       <section className="section">
-        <h1 className="ayuda-titulo">Centro de ayuda</h1>
+        <h1 className={styles.titulo}>Centro de ayuda</h1>
         <p className="muted">Encuentra respuestas rápidas o habla con nosotros.</p>
-        <label className="tram-buscar ayuda-buscar">🔍 <input type="search" placeholder="Escribe tu pregunta: clave, extracto, tarifas…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Buscar pregunta" /></label>
-        <div className="ayuda-cats" data-mejora="Filtro por categoría + buscador">{categorias.map((c) => <button key={c} className={cat === c ? 'activo' : ''} onClick={() => setCat(c)}>{c}</button>)}</div>
-        {cargando || error ? <EstadoCarga cargando={cargando} error={error} onReintentar={reintentar} className="tram-vacio" />
-          : lista.length ? <Accordion key={cat + q} items={lista} abiertoInicial={q ? 0 : null} /> : <div className="tram-vacio">No hay preguntas con “{q}”. Escríbenos abajo y te ayudamos.</div>}
+        <label className={styles.buscar}>🔍 <input type="search" placeholder="Escribe tu pregunta: clave, extracto, tarifas…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Buscar pregunta" /></label>
+        <div className={styles.cats} data-mejora="Filtro por categoría + buscador">{categorias.map((c) => <button key={c} className={cat === c ? styles.activo : ''} onClick={() => setCat(c)}>{c}</button>)}</div>
+        {cargando || error ? <EstadoCarga cargando={cargando} error={error} onReintentar={reintentar} className={tramStyles.vacio} />
+          : lista.length ? <Accordion key={cat + q} items={lista} abiertoInicial={q ? 0 : null} /> : <div className={tramStyles.vacio}>No hay preguntas con “{q}”. Escríbenos abajo y te ayudamos.</div>}
       </section>
 
       <section id="seguridad" className="section">
         <h2 className="section-title">Seguridad: cuida tu plata</h2>
-        <div className="ayuda-consejos">{consejos.map((c) => <div key={c.titulo}><i>{c.icono}</i><h4>{c.titulo}</h4><p>{c.texto}</p></div>)}</div>
+        <div className={styles.consejos}>{consejos.map((c) => <div key={c.titulo}><i>{c.icono}</i><h4>{c.titulo}</h4><p>{c.texto}</p></div>)}</div>
       </section>
 
-      <section id="contacto" className="section ayuda-contacto" data-mejora="Formulario Te llamamos con validación">
+      <section id="contacto" className={`section ${styles.contacto}`} data-mejora="Formulario Te llamamos con validación">
         <div>
           <h2 className="section-title">¿Prefieres que te llamemos?</h2>
           {enviado ? (
-            <div className="ayuda-ok">✓ ¡Listo, {form.nombre.split(' ')[0]}! Te llamaremos en la {form.horario.toLowerCase()} al {form.celular}.</div>
+            <div className={styles.ok}>✓ ¡Listo, {form.nombre.split(' ')[0]}! Te llamaremos en la {form.horario.toLowerCase()} al {form.celular}.</div>
           ) : (
-            <form onSubmit={enviar} className="ayuda-form" noValidate>
+            <form onSubmit={enviar} className={styles.form} noValidate>
               <label>Nombre<input value={form.nombre} onChange={(e) => setForm({ ...form, nombre: e.target.value })} placeholder="Tu nombre" /></label>
               <label>Celular<input value={form.celular} onChange={(e) => setForm({ ...form, celular: e.target.value.replace(/\D/g, '').slice(0, 10) })} placeholder="3001234567" inputMode="numeric" />
-                {form.celular && !celularValido && <small className="ayuda-error">Debe tener 10 dígitos y empezar por 3.</small>}</label>
+                {form.celular && !celularValido && <small className={styles.error}>Debe tener 10 dígitos y empezar por 3.</small>}</label>
               <label>Horario<select value={form.horario} onChange={(e) => setForm({ ...form, horario: e.target.value })}><option>Mañana</option><option>Tarde</option><option>Noche</option></select></label>
               <Button disabled={!form.nombre || !celularValido}>Solicitar llamada</Button>
             </form>
           )}
         </div>
-        <div className="ayuda-canales">
+        <div className={styles.canales}>
           <h3>Otros canales</h3>
           <p>💬 Chat con Tabot · 24/7</p><p>📣 Redes sociales · respuesta en 2 h</p><p>📍 Puntos de atención · lun a vie, 8 a. m. a 4 p. m.</p><p>☎️ Línea gratuita nacional</p>
         </div>

@@ -1,0 +1,169 @@
+/* Estilos de HeroCarousel: carrusel principal del inicio con flechas, puntos y dibujo. */
+/* Aspecto de las secciones de la pantalla de inicio. */
+
+/* PERSONA 1 · Estilos del Home (solo clases .home-*) */
+
+/* ---------- Hero / carrusel ---------- */
+.hero {
+    background: var(--gris-fondo);
+    position: relative;
+    padding: 56px 0 96px;
+}
+
+.heroGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+}
+
+.heroTexto small {
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.heroTexto h1 {
+    font-size: 50px;
+    line-height: 1.1;
+    margin: 10px 0 18px;
+}
+
+.heroTexto p {
+    font-size: 18px;
+    margin-bottom: 26px;
+    max-width: 520px;
+}
+
+.heroPuntos {
+    display: flex;
+    gap: 8px;
+    margin-top: 32px;
+}
+
+.heroPuntos button {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    border: 0;
+    background: #C9C9C9;
+    transition: width .2s;
+}
+
+.heroPuntos button.activo {
+    width: 30px;
+    background: var(--carbon);
+}
+
+.heroFlecha {
+    position: absolute;
+    top: 42%;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--amarillo);
+    font-size: 22px;
+    font-weight: 800;
+    z-index: 2;
+}
+
+.heroFlecha:hover {
+    background: #F2CC00;
+}
+
+.heroFlechaIzq {
+    left: 24px;
+}
+
+.heroFlechaDer {
+    right: 24px;
+}
+
+.anim {
+    animation: entrar .45s ease;
+}
+
+@keyframes entrar {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.visual {
+    border-radius: 20px;
+    height: 360px;
+    position: relative;
+    overflow: hidden;
+}
+
+.visualCapa {
+    position: absolute;
+    width: 360px;
+    height: 220px;
+    border-radius: 14px;
+}
+
+.visualCapa1 {
+    left: 70px;
+    top: 55px;
+    background: var(--naranja);
+    transform: rotate(-3deg);
+}
+
+.visualCapa2 {
+    left: 110px;
+    top: 90px;
+    background: var(--verde-marca);
+    transform: rotate(2deg);
+}
+
+.visualTarjeta {
+    position: absolute;
+    left: 90px;
+    top: 70px;
+    width: 360px;
+    height: 220px;
+    background: var(--carbon);
+    color: #fff;
+    border-radius: 14px;
+    padding: 34px 28px 28px 96px;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -1px;
+    white-space: pre-line;
+}
+
+.visualBadge {
+    position: absolute;
+    left: 30px;
+    top: 140px;
+    width: 124px;
+    height: 144px;
+    background: #fff;
+    border-radius: 14px;
+    transform: rotate(-6deg);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .15);
+    text-align: center;
+    padding-top: 18px;
+    font-weight: 800;
+    font-size: 14px;
+}
+
+.visualBadge span {
+    display: block;
+    font-size: 40px;
+    margin-bottom: 4px;
+}
+
+.visualBadge em {
+    display: block;
+    color: var(--verde-ok);
+    font-style: normal;
+}

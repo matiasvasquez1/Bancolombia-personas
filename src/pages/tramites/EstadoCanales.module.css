@@ -1,0 +1,18 @@
+/* Estilos de EstadoCanales: resumen, tarjetas por canal e incidentes recientes. */
+/* ---------- Estado de canales ---------- */
+.resumen { display: flex; align-items: center; gap: 18px; border-radius: 14px; padding: 16px 20px; margin: 20px 0 24px; }
+.resumen.ok { background: var(--verde-ok-claro); }
+.resumen.lento { background: #FFF4D6; }
+.resumen span { font-size: 14px; color: var(--gris-texto); margin-left: auto; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.card { border: 1.5px solid #EAEAEA; border-radius: var(--radio); padding: 18px; display: flex; gap: 14px; align-items: center; }
+.cardIcono { font-size: 30px; }
+.txt { display: block; font-size: 13px; font-weight: 700; margin-top: 2px; }
+.txtOk { color: var(--verde-ok); }
+.txtLento { color: #B98900; }
+.txtCaido { color: var(--rojo-error); }
+.inc li { display: grid; grid-template-columns: 80px 1fr auto; gap: 16px; padding: 14px 0; border-bottom: 1px solid #EEE; font-size: 14px; align-items: center; }
+.inc span { font-weight: 700; }
+.inc em { font-style: normal; font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 999px; }
+.inc em.ok { background: var(--verde-ok-claro); color: var(--verde-ok); }
+.inc em.lento { background: #FFF4D6; color: #B98900; }

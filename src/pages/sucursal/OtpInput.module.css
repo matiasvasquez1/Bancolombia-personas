@@ -1,0 +1,6 @@
+/* Estilos de OtpInput: las 6 cajas de la Clave Dinámica. */
+.otp { display: flex; gap: 10px; }
+.otp input { width: 54px; height: 58px; text-align: center; font: inherit; font-size: 24px; font-weight: 700; border: 2px solid var(--carbon); border-radius: var(--radio-sm); }
+.otp input:focus { outline: none; border-color: var(--amarillo); box-shadow: 0 0 0 3px rgba(253,218,36,.35); }
+.otp input.error { border-color: var(--rojo-error); color: var(--rojo-error); }
+.otp input:disabled { background: #F2F2F2; }

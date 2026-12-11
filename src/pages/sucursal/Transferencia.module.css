@@ -1,0 +1,53 @@
+/* Estilos de Transferencia: formulario, comparador de canales y resumen.
+   Resultado también usa volver de este archivo. */
+/* ---------- Transferencia ---------- */
+.grid { display: grid; grid-template-columns: 1fr 400px; gap: 24px; align-items: start; margin-top: 16px; }
+.pasos { display: flex; gap: 10px; margin-bottom: 18px; }
+.pasos div { flex: 1; font-size: 13px; font-weight: 700; color: #999; border-top: 4px solid #DDD; padding-top: 8px; }
+.pasos .hecho { color: var(--carbon); border-color: var(--carbon); }
+.pasos .actual { color: var(--carbon); border-color: var(--amarillo); }
+.label { display: block; font-size: 13px; font-weight: 700; margin: 18px 0 8px; }
+.label :global(.muted) { font-weight: 400; }
+.input { width: 100%; font: inherit; font-size: 15px; border: 1.5px solid #CFCFCF; border-radius: var(--radio-sm); padding: 12px 14px; background: #fff; }
+.input:focus { outline: none; border-color: var(--amarillo); box-shadow: 0 0 0 3px rgba(253,218,36,.3); }
+.fijo { display: flex; justify-content: space-between; background: #FAFAFA; }
+.ok { color: var(--verde-ok); font-size: 13px; font-weight: 700; }
+.pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.pills button { border: 1.5px solid #D5D5D5; background: #fff; border-radius: 999px; padding: 8px 16px; font-size: 14px; }
+.pills button.activo { background: var(--amarillo-claro); border-color: var(--amarillo); font-weight: 700; }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.tres { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.monto { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 2px solid var(--carbon); }
+.monto input { border: 0; font: inherit; font-size: 34px; font-weight: 800; padding: 6px 0; width: 70%; background: transparent; }
+.monto input:focus { outline: none; }
+.monto small { color: var(--gris-texto); }
+.canal { text-align: left; background: #fff; border: 2px solid #D5D5D5; border-radius: 14px; padding: 16px 18px; display: grid; gap: 6px; color: var(--carbon); }
+.canalTop { display: flex; justify-content: space-between; }
+.canalTop i { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #999; }
+.canalPrecio { font-size: 20px; font-weight: 800; }
+.canal small { font-size: 13px; color: var(--gris-texto); line-height: 1.4; }
+.canal.activo { border-color: var(--verde-ok); background: #F1FBF5; }
+.canal.activo i { border: 6px solid var(--verde-ok); }
+.canal.activo .canalPrecio { color: #00873E; }
+.canal:disabled { opacity: .5; cursor: not-allowed; }
+.tip { font-size: 13px; margin-top: 10px; color: var(--gris-texto); }
+.simular { display: flex; gap: 8px; align-items: center; margin-top: 22px; font-size: 13px; color: var(--gris-texto); background: #F6F1FD; border-radius: 10px; padding: 10px 12px; }
+.resumen { border: 2px solid var(--carbon); position: sticky; top: 20px; }
+.resumen h3 { font-size: 18px; margin-bottom: 10px; }
+.linea { display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid #EEE; font-size: 15px; }
+.lineaSin { border: 0; padding-top: 0; }
+.linea .verde, .linea b.verde { color: var(--verde-ok); }
+.rojo { color: var(--rojo-error); font-weight: 700; }
+.total { display: flex; justify-content: space-between; font-size: 20px; font-weight: 800; padding: 16px 0 6px; }
+.error { background: var(--rojo-claro); color: #B3261E; border-radius: 10px; padding: 10px 12px; font-size: 13px; font-weight: 600; margin-top: 8px; }
+.nota { font-size: 12px; color: #666; background: #F7F7F5; border-radius: 10px; padding: 10px 12px; margin: 14px 0; }
+.volver { display: block; margin: 12px auto 0; background: none; border: 0; text-decoration: underline; font-size: 14px; }
+
+/* Al "Descargar PDF" (imprimir) solo sale el comprobante */
+
+@media print {
+  .volver { display: none !important; }
+}
+
+/* Con "Ver mejoras" activo el resumen sigue fijo al hacer scroll (sticky) */
+:global(.ver-mejoras) .resumen[data-mejora] { position: sticky; }

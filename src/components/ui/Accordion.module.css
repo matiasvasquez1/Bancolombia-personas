@@ -1,0 +1,40 @@
+/* Estilos de Accordion: preguntas que se abren y se cierran. */
+/* ---------- Acordeón ---------- */
+.accItem {
+    border-bottom: 1px solid #DDD;
+}
+
+.accBtn {
+    width: 100%;
+    background: none;
+    border: 0;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 8px;
+    font-size: 15px;
+    color: var(--carbon);
+}
+
+.accBtn:hover {
+    background: #FAFAFA;
+}
+
+.accItemAbierto .accBtn {
+    font-weight: 700;
+}
+
+.accPanel {
+    padding: 0 8px 16px;
+    font-size: 14px;
+    color: var(--gris-texto);
+}
+
+.accIcono {
+    transition: transform .2s;
+}
+
+.accItemAbierto .accIcono {
+    transform: rotate(180deg);
+}

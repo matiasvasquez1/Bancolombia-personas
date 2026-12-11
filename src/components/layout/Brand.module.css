@@ -1,0 +1,15 @@
+/* Estilos de Brand: logo de Bancolombia con su ícono de franjas. */
+.marca {
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: -.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.marcaIcono {
+    width: 18px;
+    height: 14px;
+    background: repeating-linear-gradient(170deg, var(--carbon) 0 3px, transparent 3px 5.5px);
+}

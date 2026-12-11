@@ -8,7 +8,6 @@ import FaqTabot from './FaqTabot'
 import Products from './Products'
 import Interest from './Interest'
 import Contact from './Contact'
-import './Home.css'
 
 export default function Home() {
   return (

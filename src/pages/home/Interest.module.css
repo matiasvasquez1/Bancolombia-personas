@@ -1,0 +1,82 @@
+/* Estilos de Interest: bloque verde "Esto también te puede interesar". */
+/* ---------- Esto también te puede interesar (sección del original) ---------- */
+.interes {
+    background: var(--verde-marca);
+    margin-top: 72px;
+    padding: 56px 0 64px;
+}
+
+.interes h2 {
+    font-size: 32px;
+    font-weight: 400;
+    margin-bottom: 28px;
+}
+
+.interesGrid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 56px;
+    align-items: center;
+}
+
+.interesImg {
+    position: relative;
+    height: 340px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #F3EDE4;
+}
+
+.interesFranja {
+    position: absolute;
+    width: 90px;
+    height: 520px;
+    border-radius: 60px;
+    transform: rotate(35deg);
+    top: -90px;
+}
+
+.interesFranja1 {
+    background: var(--amarillo);
+    right: 150px;
+}
+
+.interesFranja2 {
+    background: var(--morado);
+    right: 60px;
+}
+
+.interesPersonas {
+    position: absolute;
+    left: 70px;
+    bottom: 50px;
+    font-size: 110px;
+}
+
+.interesAsesor {
+    position: absolute;
+    left: 6px;
+    bottom: 30px;
+    font-size: 90px;
+    transform: scaleX(-1);
+}
+
+.interes h3 {
+    font-size: 30px;
+    line-height: 1.2;
+    color: var(--carbon);
+}
+
+.interes p {
+    font-size: 17px;
+    margin: 18px 0 24px;
+    color: var(--carbon);
+}
+
+.interesMas {
+    margin: -8px 0 22px;
+    display: grid;
+    gap: 6px;
+    font-size: 15px;
+    font-weight: 600;
+}

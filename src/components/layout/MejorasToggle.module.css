@@ -1,0 +1,53 @@
+/* Estilos de MejorasToggle: botón "Ver mejoras" y resaltado de los elementos con data-mejora. */
+/* ---------- Botón "Ver mejoras" (sustentación) ---------- */
+.mejorasBtn {
+    position: fixed;
+    left: 24px;
+    bottom: 28px;
+    z-index: 90;
+    background: #6B4FD8;
+    color: #fff;
+    border: 0;
+    border-radius: 999px;
+    padding: 12px 20px;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: var(--sombra-fuerte);
+}
+
+.mejorasBtn.activo {
+    background: var(--carbon);
+}
+
+/* Con "Ver mejoras" activo (clase global .ver-mejoras en el body) se resalta todo lo que tenga data-mejora.
+   Son selectores globales porque afectan a elementos de cualquier componente. */
+:global(.ver-mejoras [data-mejora]) {
+    outline: 3px dashed #6B4FD8;
+    outline-offset: 3px;
+}
+
+/* La etiqueta se ubica respecto al elemento. Los que ya tienen su propia posición (fixed, absolute, sticky)
+   la recuperan en su propio módulo: HelpButton, TramiteCard (etiqueta "Más usado") y Transferencia (resumen). */
+:global(.ver-mejoras [data-mejora]) {
+    position: relative;
+}
+
+:global(.ver-mejoras [data-mejora]::after) {
+    content: '✨ ' attr(data-mejora);
+    position: absolute;
+    top: -14px;
+    left: 8px;
+    z-index: 95;
+    background: #6B4FD8;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.3;
+    padding: 3px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+    pointer-events: none;
+    font-style: normal;
+    letter-spacing: 0;
+    text-transform: none;
+}

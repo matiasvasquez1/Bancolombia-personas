@@ -1,0 +1,31 @@
+/* Estilos de HelpButton: botón flotante de ayuda. */
+/* ---------- Botón de ayuda flotante ---------- */
+.flotante {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: #fff;
+    border: 5px solid var(--amarillo);
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    box-shadow: var(--sombra-fuerte);
+    z-index: 70;
+}
+
+.flotante:hover {
+    transform: scale(1.05);
+}
+
+/* Con "Ver mejoras" activo: conserva su posición fija y pone la etiqueta hacia la izquierda */
+:global(.ver-mejoras) .flotante[data-mejora] {
+    position: fixed;
+}
+
+:global(.ver-mejoras) .flotante[data-mejora]::after {
+    left: auto;
+    right: 0;
+}

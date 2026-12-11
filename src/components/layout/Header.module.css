@@ -1,0 +1,115 @@
+/* Estilos de Header: barra superior, menú de 5 categorías, fila del buscador y chip de estado.
+   SucursalLayout también usa headerNav y chip de este archivo. */
+/* Colores, tamaños y posiciones del encabezado, pie y demás piezas del marco. */
+
+/* ---------- Barra superior ---------- */
+.topbar {
+    background: var(--carbon);
+    color: #fff;
+    font-size: 14px;
+}
+
+.topbar :global(.container) {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.topbar nav {
+    display: flex;
+    gap: 26px;
+}
+
+.topbar a:hover {
+    color: var(--amarillo);
+}
+
+.topbar .activo {
+    font-weight: 700;
+}
+
+/* ---------- Header principal ---------- */
+.header {
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .05);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.headerFila {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+    white-space: nowrap;
+}
+
+.headerNav {
+    display: flex;
+    gap: 22px;
+    font-size: 15px;
+    flex: 1;
+}
+
+.headerNav a {
+    padding-bottom: 4px;
+    border-bottom: 3px solid transparent;
+}
+
+.headerNav a:hover,
+.headerNav a:global(.active) {
+    border-color: var(--amarillo);
+}
+
+.sv {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .08);
+    border-radius: 12px;
+    padding: 6px 6px 6px 14px;
+    font-size: 14px;
+}
+
+/* ---------- Buscador (RF-02) ---------- */
+.buscadorFila {
+    background: #FAFAFA;
+    border-top: 1px solid #EEE;
+    border-bottom: 1px solid #EEE;
+}
+
+.buscadorFila :global(.container) {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+.masBuscado {
+    font-size: 13px;
+    color: #666;
+    white-space: nowrap;
+}
+
+.masBuscado a {
+    background: var(--amarillo-claro);
+    color: var(--carbon);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-left: 6px;
+    font-weight: 600;
+}
+
+.chip {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--verde-ok);
+    background: var(--verde-ok-claro);
+    padding: 7px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+}

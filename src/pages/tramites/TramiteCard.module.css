@@ -1,0 +1,16 @@
+/* Estilos de TramiteCard: tarjeta de trámite tipo acordeón. */
+/* ---------- Tarjeta de trámite ---------- */
+.card { background: #fff; border-radius: var(--radio); box-shadow: var(--sombra); border: 2px solid transparent; position: relative; transition: border-color .15s, background .15s; }
+.card:hover { border-color: var(--amarillo); background: #FFFCEB; }
+.cardAbierta { border-color: var(--amarillo); }
+.cardBadge { position: absolute; top: -10px; left: 18px; background: var(--verde-marca); color: #fff; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
+.cardCabeza { width: 100%; background: none; border: 0; display: flex; gap: 14px; text-align: left; padding: 20px; color: var(--carbon); }
+.cardIcono { width: 44px; height: 44px; flex: none; border-radius: 12px; background: var(--amarillo-claro); display: grid; place-items: center; font-size: 22px; }
+.cardTxt b { display: block; font-size: 16px; }
+.cardTxt small { display: block; font-size: 13px; color: var(--gris-texto); margin-top: 3px; line-height: 1.4; }
+.cardChev { margin-left: auto; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--carbon); color: #fff; display: grid; place-items: center; transition: transform .2s; }
+.cardAbierta .cardChev { transform: rotate(180deg); }
+.cardMas { border-top: 1px solid #EEE; margin: 0 20px; padding: 14px 0 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; color: var(--gris-texto); }
+
+/* Con "Ver mejoras" activo la etiqueta "Más usado" conserva su posición absoluta */
+:global(.ver-mejoras) .cardBadge[data-mejora] { position: absolute; }

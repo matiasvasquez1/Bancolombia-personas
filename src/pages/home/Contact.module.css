@@ -1,0 +1,38 @@
+/* Estilos de Contact: tarjetas de "¿Aún tienes dudas?". */
+/* ---------- ¿Aún tienes dudas? ---------- */
+.dudas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.dudas a {
+    border: 1.5px solid #EAEAEA;
+    border-radius: var(--radio);
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-weight: 700;
+    transition: background .15s, border-color .15s;
+}
+
+.dudas a:hover {
+    background: var(--amarillo-claro);
+    border-color: var(--amarillo);
+}
+
+.dudas span {
+    font-size: 28px;
+}
+
+.dudas b {
+    margin-left: auto;
+}
+
+.lineas {
+    text-align: center;
+    margin-top: 28px;
+}

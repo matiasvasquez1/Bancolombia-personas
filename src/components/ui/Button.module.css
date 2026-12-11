@@ -1,0 +1,73 @@
+/* Estilos de Button: variantes (primario, oscuro, borde, blanco) y tamaños (sm, full).
+   Trámites también usa btn y btnOscuro para el botón de cargar soportes. */
+/* Aspecto de los botones, etiquetas y listas desplegables. */
+
+/* ---------- Botón ---------- */
+.btn {
+    border: 2px solid transparent;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 11px 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background .15s, color .15s, transform .1s;
+}
+
+.btn:active {
+    transform: scale(.98);
+}
+
+.btnPrimario {
+    background: var(--amarillo);
+    color: var(--carbon);
+}
+
+.btnPrimario:hover {
+    background: #F2CC00;
+}
+
+.btnOscuro {
+    background: var(--carbon);
+    color: var(--blanco);
+}
+
+.btnOscuro:hover {
+    background: #000;
+}
+
+.btnBorde {
+    background: transparent;
+    border-color: var(--carbon);
+    color: var(--carbon);
+}
+
+.btnBorde:hover {
+    background: var(--carbon);
+    color: var(--blanco);
+}
+
+.btnBlanco {
+    background: var(--blanco);
+    color: var(--carbon);
+}
+
+.btnSm {
+    padding: 8px 18px;
+    font-size: 14px;
+}
+
+.btnFull {
+    width: 100%;
+    justify-content: center;
+    padding: 14px;
+    font-size: 16px;
+}
+
+.btn:disabled {
+    background: #E1E1E3;
+    color: #9A9A9A;
+    border-color: transparent;
+    cursor: not-allowed;
+}
