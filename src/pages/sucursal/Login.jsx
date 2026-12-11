@@ -1,8 +1,9 @@
 // PERSONA 3 · Login unificado (Mockup 2 → docs/mockups/login.png) · RF-04, RF-05, RF-06, RF-07
 // Prueba: usuario demo · clave 1234 · Clave Dinámica 123456
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useSession } from '../../context/SessionContext'
+import useCountdown from '../../hooks/useCountdown'
 import { usuarioDemo } from '../../data/sucursal'
 import Button from '../../components/ui/Button'
 import AcademicBanner from '../../components/layout/AcademicBanner'
@@ -20,35 +21,23 @@ export default function Login() {
   const [clave, setClave] = useState('')
   const [verClave, setVerClave] = useState(false)
   const [otp, setOtp] = useState(Array(6).fill(''))
-  const [segundos, setSegundos] = useState(VIGENCIA)
   const [intentos, setIntentos] = useState(0)
-  const [bloqueo, setBloqueo] = useState(0)
   const [error, setError] = useState('')
   const [ayuda, setAyuda] = useState(false)
   const { login } = useSession()
   const navigate = useNavigate()
 
-  // Temporizador de la Clave Dinámica (RF-05)
-  useEffect(() => {
-    if (segundos <= 0 || bloqueo > 0) return
-    const id = setTimeout(() => setSegundos((s) => s - 1), 1000)
-    return () => clearTimeout(id)
-  }, [segundos, bloqueo])
+  // Temporizador de la Clave Dinámica (RF-05) · custom hook useCountdown
+  const { segundos, reiniciar: reiniciarVigencia, detener: detenerVigencia } = useCountdown(VIGENCIA, true)
 
-  // Cuenta regresiva del bloqueo temporal (RF-07)
-  useEffect(() => {
-    if (bloqueo <= 0) return
-    const id = setTimeout(() => {
-      setBloqueo((b) => b - 1)
-      if (bloqueo === 1) { setIntentos(0); setError(''); nuevaClave() }
-    }, 1000)
-    return () => clearTimeout(id)
-  }, [bloqueo])
+  // Cuenta regresiva del bloqueo temporal (RF-07): al terminar, reinicia intentos y pide una clave nueva
+  const { segundos: bloqueo, activo: bloqueado, reiniciar: iniciarBloqueo } =
+    useCountdown(BLOQUEO, false, () => { setIntentos(0); setError(''); nuevaClave() })
 
-  const nuevaClave = () => { setOtp(Array(6).fill('')); setSegundos(VIGENCIA) }
+  const nuevaClave = () => { setOtp(Array(6).fill('')); reiniciarVigencia() }
   const codigo = otp.join('')
   const vencida = segundos === 0
-  const listo = usuario && clave && codigo.length === 6 && !vencida && !bloqueo
+  const listo = usuario && clave && codigo.length === 6 && !vencida && !bloqueado
 
   const enviar = (e) => {
     e.preventDefault()
@@ -62,7 +51,7 @@ export default function Login() {
     const n = intentos + 1
     setIntentos(n)
     setOtp(Array(6).fill(''))
-    if (n >= MAX_INTENTOS) { setBloqueo(BLOQUEO); setError('') }
+    if (n >= MAX_INTENTOS) { iniciarBloqueo(); detenerVigencia(); setError('') }
     else setError(`Datos incorrectos. ${MAX_INTENTOS - n === 1 ? 'Te queda 1 intento' : `Te quedan ${MAX_INTENTOS - n} intentos`} antes del bloqueo temporal.`)
   }
 
@@ -89,7 +78,7 @@ export default function Login() {
           <h2>¡Hola!</h2>
           <p className="muted login-sub">Ingresa tus datos para gestionar tus productos y hacer transacciones.</p>
 
-          {bloqueo > 0 ? (
+          {bloqueado ? (
             <div className="login-bloqueo" role="alert">
               <b>🔒 Tu acceso está bloqueado temporalmente</b>
               <p>Superaste los {MAX_INTENTOS} intentos. Podrás intentar de nuevo en <b>{bloqueo} s</b>, o desbloquearlo ya desde la app: Perfil › Seguridad.</p>
@@ -113,9 +102,11 @@ export default function Login() {
               {vencida ? (
                 <div className="login-error" role="alert"><b>Código vencido.</b> Genera uno nuevo en la app. <button type="button" onClick={nuevaClave}>Ya tengo una nueva clave</button></div>
               ) : (
-                <div className={`login-barra ${urgente ? 'urgente' : ''}`} data-mejora="Temporizador de la Clave Dinámica">
-                  <div><i style={{ width: `${pct}%` }} /></div>
-                  {urgente ? `¡Apúrate! ${segundos} s` : `Vigente: ${segundos} s`}
+                <div data-mejora="Custom hook useCountdown">
+                  <div className={`login-barra ${urgente ? 'urgente' : ''}`} data-mejora="Temporizador de la Clave Dinámica">
+                    <div><i style={{ width: `${pct}%` }} /></div>
+                    {urgente ? `¡Apúrate! ${segundos} s` : `Vigente: ${segundos} s`}
+                  </div>
                 </div>
               )}
               {error && !vencida && <div className="login-error" role="alert" data-mejora="Aviso de intentos restantes">{error}</div>}
