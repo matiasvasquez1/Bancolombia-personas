@@ -1,0 +1,45 @@
+/* Estilos de QuickAccess: fila de 6 accesos rápidos. */
+/* ---------- Accesos rápidos ---------- */
+.accesos {
+    margin-top: -44px;
+    position: relative;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    background: #fff;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-fuerte);
+    overflow: hidden;
+}
+
+.accesos a {
+    text-align: center;
+    padding: 22px 8px;
+    font-size: 15px;
+    border-right: 1px solid #F0F0F0;
+    transition: background .15s;
+}
+
+.accesos a:last-child {
+    border-right: 0;
+}
+
+.accesos a:hover,
+.accesos a.destacado {
+    background: var(--amarillo-claro);
+}
+
+.accesos a.destacado {
+    font-weight: 700;
+}
+
+.accesosIcono {
+    display: block;
+    font-size: 28px;
+    margin-bottom: 6px;
+    transition: transform .15s;
+}
+
+.accesos a:hover .accesosIcono {
+    transform: scale(1.15);
+}

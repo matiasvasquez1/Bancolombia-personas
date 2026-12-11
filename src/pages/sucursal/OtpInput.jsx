@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import styles from './OtpInput.module.css'
 
 // Clave Dinámica en 6 cajas de 1 dígito.
 // Al escribir pasa a la siguiente, con Backspace vuelve a la anterior y acepta pegar el código completo.
@@ -25,10 +26,10 @@ export default function OtpInput({ valor, onChange, error, deshabilitado }) {
   }
 
   return (
-    <div className="login-otp" onPaste={pegar}>
+    <div className={styles.otp} onPaste={pegar}>
       {valor.map((d, i) => (
         <input key={i} ref={(el) => (refs.current[i] = el)} value={d} inputMode="numeric" maxLength={1}
-          className={error ? 'error' : ''} disabled={deshabilitado} aria-label={`Dígito ${i + 1} de la Clave Dinámica`}
+          className={error ? styles.error : ''} disabled={deshabilitado} aria-label={`Dígito ${i + 1} de la Clave Dinámica`}
           onChange={(e) => cambiar(i, e.target.value)} onKeyDown={(e) => tecla(i, e)} />
       ))}
     </div>

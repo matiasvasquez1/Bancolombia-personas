@@ -1,0 +1,72 @@
+/* Estilos de FaqTabot: tarjeta de Tabot y preguntas más consultadas. */
+/* ---------- Tabot + preguntas ---------- */
+.faq {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 32px;
+    align-items: start;
+}
+
+.tabot {
+    background: var(--naranja);
+    border-radius: var(--radio);
+    padding: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.tabot h3 {
+    font-size: 25px;
+    line-height: 1.2;
+    margin: 8px 0 20px;
+}
+
+.tabotMsg {
+    margin-top: 16px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 14px;
+}
+
+.tabotOjo {
+    flex: none;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #fff, #C9C9C9);
+    border: 6px solid var(--morado);
+    display: grid;
+    place-items: center;
+    animation: parpadeo 5s infinite;
+}
+
+.tabotOjo i {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--carbon);
+    border: 8px solid #fff;
+    outline: 3px solid var(--carbon);
+}
+
+@keyframes parpadeo {
+
+    0%,
+    92%,
+    100% {
+        transform: scaleY(1);
+    }
+
+    95% {
+        transform: scaleY(.1);
+    }
+}
+
+.faqTitulo {
+    font-size: 18px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--carbon);
+}

@@ -1,6 +1,6 @@
 // Parte de abajo de todas las páginas: enlaces y datos de contacto.
 import { Link } from 'react-router-dom'
-import './layout.css'
+import styles from './Footer.module.css'
 
 // Las tres columnas de enlaces del pie. Los que empiezan con "#" aún no llevan a ninguna página.
 const columnas = [
@@ -11,13 +11,13 @@ const columnas = [
 
 export default function Footer() {
   return (
-    <footer className="footer">
+    <footer className={styles.footer}>
       <div className="container">
-        <div className="footer__grid">
+        <div className={styles.footerGrid}>
           <div>
             <p>Productos y servicios de Banca, Fiducia, Banca de Inversión y Financiamiento, además del portafolio de las entidades del exterior en Panamá y Puerto Rico.</p>
             {/* Iconos de redes sociales */}
-            <div className="footer__redes">{['f', 'ig', 'in', 'wa', 'X', 'yt'].map((r) => <a key={r} href="#" aria-label={r}>{r}</a>)}</div>
+            <div className={styles.footerRedes}>{['f', 'ig', 'in', 'wa', 'X', 'yt'].map((r) => <a key={r} href="#" aria-label={r}>{r}</a>)}</div>
           </div>
           {columnas.map((c) => (
             <div key={c.titulo}>
@@ -27,7 +27,7 @@ export default function Footer() {
           ))}
         </div>
         {/* Línea final con aviso legal y año */}
-        <div className="footer__base"><span>VIGILADO Superintendencia Financiera · Línea gratuita nacional · Línea ética</span><span>© 2026 · Proyecto académico</span></div>
+        <div className={styles.footerBase}><span>VIGILADO Superintendencia Financiera · Línea gratuita nacional · Línea ética</span><span>© 2026 · Proyecto académico</span></div>
       </div>
     </footer>
   )

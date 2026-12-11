@@ -1,0 +1,18 @@
+/* Estilos de NotFound: página 404. */
+/* ---------- 404 ---------- */
+.error404 {
+    text-align: center;
+    padding: 80px 0 20px;
+}
+
+.error404 h1 {
+    font-size: 96px;
+    line-height: 1;
+}
+
+.error404Sug {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 18px;
+}

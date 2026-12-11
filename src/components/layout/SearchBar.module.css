@@ -1,0 +1,72 @@
+/* Estilos de SearchBar: caja de búsqueda del header y lista de sugerencias. */
+.buscador {
+    position: relative;
+    flex: 1;
+}
+
+.buscador input {
+    width: 100%;
+    border: 1.5px solid #DDD;
+    border-radius: 999px;
+    padding: 11px 20px 11px 44px;
+    font: inherit;
+    font-size: 15px;
+    background: #fff;
+}
+
+.buscador input:focus {
+    outline: none;
+    border-color: var(--amarillo);
+    box-shadow: 0 0 0 3px rgba(253, 218, 36, .3);
+}
+
+.buscadorLupa {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.buscadorLista {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: var(--sombra-fuerte);
+    overflow: hidden;
+    z-index: 60;
+}
+
+.buscadorLista li a,
+.buscadorVacio {
+    display: flex;
+    gap: 12px;
+    padding: 12px 18px;
+    font-size: 14px;
+}
+
+.buscadorLista li a:hover,
+.buscadorLista li.sel a {
+    background: var(--amarillo-claro);
+}
+
+.buscadorLista small {
+    display: block;
+    color: var(--gris-texto);
+}
+
+.buscadorVacio {
+    color: var(--gris-texto);
+}
+
+/* Botón "Reintentar" dentro de las sugerencias del buscador (si falla el fetch) */
+.buscadorVacio button {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-weight: 700;
+    color: var(--carbon);
+    text-decoration: underline;
+}

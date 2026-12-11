@@ -1,0 +1,47 @@
+/* Estilos de Products: tarjetas de productos del inicio. */
+/* ---------- Productos ---------- */
+.productos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.productosCard {
+    border: 1.5px solid #EAEAEA;
+    border-radius: var(--radio);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: border-color .15s;
+}
+
+.productosCard:hover {
+    border-color: var(--amarillo);
+}
+
+.productosIl {
+    width: 100%;
+    height: 120px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    display: grid;
+    place-items: center;
+    font-size: 56px;
+}
+
+.productosCard small {
+    color: #666;
+}
+
+.productosCard h3 {
+    font-size: 19px;
+    margin: 4px 0 8px;
+}
+
+.productosCard p {
+    font-size: 14px;
+    color: var(--gris-texto);
+    flex: 1;
+    margin-bottom: 16px;
+}

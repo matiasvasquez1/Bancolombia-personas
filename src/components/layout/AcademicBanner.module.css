@@ -1,0 +1,15 @@
+/* Estilos de AcademicBanner: franja morada que avisa que es un proyecto académico. */
+/* ---------- Franja académica ---------- */
+.demoBar {
+    background: #6B4FD8;
+    color: #fff;
+    font-size: 12px;
+    text-align: center;
+    padding: 5px;
+}
+
+/* Al "Descargar PDF" (imprimir) solo sale el comprobante */
+
+@media print {
+  .demoBar { display: none !important; }
+}

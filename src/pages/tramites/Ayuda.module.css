@@ -1,0 +1,28 @@
+/* Estilos de Ayuda: buscador, categorías, consejos de seguridad y formulario "Te llamamos".
+   EstadoCanales también usa titulo de este archivo. */
+.consejos div { text-align: center; padding: 26px 18px; border: 1.5px solid #EAEAEA; border-radius: var(--radio); }
+.consejos i { display: inline-grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--amarillo-claro); font-size: 26px; font-style: normal; }
+.consejos h4 { margin: 12px 0 6px; font-size: 17px; }
+.consejos p { font-size: 14px; color: var(--gris-texto); }
+
+/* ---------- Ayuda ---------- */
+.titulo { font-size: 38px; }
+/* Buscador: mismos estilos que el de Trámites, con borde gris y sin sombra */
+.buscar { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 999px; padding: 4px 6px 4px 20px; margin: 20px 0 14px; border: 1.5px solid #DDD; box-shadow: none; }
+.buscar input { flex: 1; border: 0; font: inherit; font-size: 15px; padding: 10px 0; background: transparent; }
+.buscar input:focus { outline: none; }
+.buscar:focus-within { box-shadow: 0 0 0 3px rgba(253,218,36,.45); }
+.cats { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.cats button { border: 1.5px solid #D5D5D5; background: #fff; border-radius: 999px; padding: 7px 16px; font-size: 14px; }
+.cats button.activo { background: var(--amarillo-claro); border-color: var(--amarillo); font-weight: 700; }
+.consejos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.contacto { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: start; }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: end; }
+.form label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; }
+.form input, .form select { font: inherit; font-size: 15px; font-weight: 400; border: 1.5px solid #CFCFCF; border-radius: var(--radio-sm); padding: 11px 14px; background: #fff; }
+.form input:focus, .form select:focus { outline: none; border-color: var(--amarillo); box-shadow: 0 0 0 3px rgba(253,218,36,.3); }
+.error { color: var(--rojo-error); font-weight: 400; }
+.ok { background: var(--verde-ok-claro); border: 2px solid var(--verde-ok); border-radius: 12px; padding: 18px; font-weight: 700; color: #00733B; }
+.canales { background: var(--gris-fondo); border-radius: var(--radio); padding: 24px; }
+.canales h3 { margin-bottom: 10px; }
+.canales p { padding: 8px 0; border-bottom: 1px solid #E3E3E3; font-size: 14px; }

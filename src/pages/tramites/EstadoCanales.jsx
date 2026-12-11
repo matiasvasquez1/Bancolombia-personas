@@ -1,12 +1,13 @@
 // PERSONA 2 · Estado de canales en vivo (lo enlazan el chip verde del header y la pantalla de error)
 import { useState } from 'react'
 import Button from '../../components/ui/Button'
-import './Tramites.css'
+import styles from './EstadoCanales.module.css'
+import ayudaStyles from './Ayuda.module.css'
 
 const estados = {
-  ok: { texto: 'Operando con normalidad', clase: 'ok' },
-  lento: { texto: 'Funcionando con lentitud', clase: 'lento' },
-  caido: { texto: 'Fuera de servicio', clase: 'caido' },
+  ok: { texto: 'Operando con normalidad', clase: styles.txtOk },
+  lento: { texto: 'Funcionando con lentitud', clase: styles.txtLento },
+  caido: { texto: 'Fuera de servicio', clase: styles.txtCaido },
 }
 
 const canalesIniciales = [
@@ -39,23 +40,23 @@ export default function EstadoCanales() {
 
   return (
     <div className="container section" data-mejora="Página nueva: estado de canales">
-      <h1 className="ayuda-titulo">Estado de canales</h1>
-      <div className={`estado-resumen ${conProblemas ? 'lento' : 'ok'}`}>
+      <h1 className={ayudaStyles.titulo}>Estado de canales</h1>
+      <div className={`${styles.resumen} ${conProblemas ? styles.lento : styles.ok}`}>
         <b>{conProblemas ? `${conProblemas} canal con novedades` : 'Todos los canales operan con normalidad'}</b>
         <span>Última actualización: {hora.toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' })}</span>
         <Button variante="borde" tamano="sm" onClick={actualizar} disabled={cargando}>{cargando ? 'Actualizando…' : '↻ Actualizar'}</Button>
       </div>
-      <div className="estado-grid">
+      <div className={styles.grid}>
         {canales.map((c) => (
-          <div key={c.canal} className="estado-card">
-            <span className="estado-card__icono">{c.icono}</span>
-            <div><b>{c.canal}</b><small className={`estado-txt estado-txt--${estados[c.estado].clase}`}>● {estados[c.estado].texto}</small></div>
+          <div key={c.canal} className={styles.card}>
+            <span className={styles.cardIcono}>{c.icono}</span>
+            <div><b>{c.canal}</b><small className={`${styles.txt} ${estados[c.estado].clase}`}>● {estados[c.estado].texto}</small></div>
           </div>
         ))}
       </div>
       <h2 className="section-title" style={{ marginTop: 48 }}>Incidentes recientes</h2>
-      <ul className="estado-inc">
-        {incidentes.map((i) => <li key={i.fecha}><span>{i.fecha}</span><p>{i.texto}</p><em className={i.estado === 'Resuelto' ? 'ok' : 'lento'}>{i.estado}</em></li>)}
+      <ul className={styles.inc}>
+        {incidentes.map((i) => <li key={i.fecha}><span>{i.fecha}</span><p>{i.texto}</p><em className={i.estado === 'Resuelto' ? styles.ok : styles.lento}>{i.estado}</em></li>)}
       </ul>
     </div>
   )

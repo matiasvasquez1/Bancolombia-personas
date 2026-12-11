@@ -2,7 +2,9 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { buscarTramites } from '../../data/tramites'
-import './layout.css'
+import { API_TRAMITES } from '../../data/api'
+import useFetch from '../../hooks/useFetch'
+import styles from './SearchBar.module.css'
 
 // Buscador de trámites con sugerencias mientras se escribe (RF-02).
 // Teclado: ↑ ↓ para moverse, Enter para abrir, Esc para cerrar.
@@ -11,7 +13,11 @@ export default function SearchBar() {
   const [sel, setSel] = useState(0)
   const [abierto, setAbierto] = useState(false)
   const navigate = useNavigate()
-  const resultados = buscarTramites(q).slice(0, 6)
+  // Trámites de Personas con fetch desde public/data/tramites.json para armar las sugerencias.
+  // Flujo: mientras cargando, la lista dice "Cargando…"; con datos, sugiere hasta 6 trámites;
+  // si falla, avisa y ofrece "Reintentar" (Enter sigue llevando a la página de Trámites).
+  const { datos, cargando, error, reintentar } = useFetch(API_TRAMITES)
+  const resultados = buscarTramites(q, datos?.personas).slice(0, 6)
 
   const ir = (t) => { setAbierto(false); setQ(''); navigate(`/tramites?q=${encodeURIComponent(t ? t.titulo : q)}`) }
 
@@ -23,8 +29,8 @@ export default function SearchBar() {
   }
 
   return (
-    <div className="buscador">
-      <span className="buscador__lupa">🔍</span>
+    <div className={styles.buscador}>
+      <span className={styles.buscadorLupa}>🔍</span>
       <input
         type="search" value={q} placeholder="¿Qué necesitas hacer? Ej.: certificado bancario, bloquear tarjeta, tarifas…"
         aria-label="Buscar trámites"
@@ -32,10 +38,18 @@ export default function SearchBar() {
         onKeyDown={onKey} onFocus={() => setAbierto(true)} onBlur={() => setTimeout(() => setAbierto(false), 150)}
       />
       {abierto && q.trim() && (
-        <ul className="buscador__lista">
-          {resultados.length === 0 && <li className="buscador__vacio">No encontramos “{q}”. Prueba con otra palabra o escríbele a Tabot.</li>}
+        <ul className={styles.buscadorLista}>
+          {cargando && <li className={styles.buscadorVacio} role="status">⏳ Cargando…</li>}
+          {error && (
+            <li className={styles.buscadorVacio} role="alert">
+              😕 No pudimos cargar las sugerencias.
+              {/* onMouseDown evita que el input pierda el foco y se cierre la lista antes del clic */}
+              <button type="button" onMouseDown={(e) => { e.preventDefault(); reintentar() }}>Reintentar</button>
+            </li>
+          )}
+          {datos && resultados.length === 0 && <li className={styles.buscadorVacio}>No encontramos “{q}”. Prueba con otra palabra o escríbele a Tabot.</li>}
           {resultados.map((t, i) => (
-            <li key={t.id} className={i === sel ? 'sel' : ''}>
+            <li key={t.id} className={i === sel ? styles.sel : ''}>
               <Link to={`/tramites?q=${encodeURIComponent(t.titulo)}`} onMouseDown={() => ir(t)}>
                 <span>{t.icono}</span><span><b>{t.titulo}</b><small>{t.descripcion}</small></span>
               </Link>
